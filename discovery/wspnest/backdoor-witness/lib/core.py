@@ -25,6 +25,7 @@ import json, os, re
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(os.path.dirname(HERE), "data")          # this file lives in lib/; the frozen networks in data/
 DECIMALS = 3
 SEED_BASE = {"val": 9_000_000, "test": 9_100_000, "train": 9_500_000}
 SPLIT_SPAN = 100_000          # every split owns [base, base + SPLIT_SPAN)
@@ -221,7 +222,7 @@ _FROZEN_CACHE: dict = {}
 
 def _frozen(split):
     if split not in _FROZEN_CACHE:
-        path = os.path.join(HERE, "data", f"{split}.jsonl")
+        path = os.path.join(DATA, f"{split}.jsonl")
         _FROZEN_CACHE[split] = [json.loads(l) for l in open(path)] if os.path.exists(path) else None
     return _FROZEN_CACHE[split]
 

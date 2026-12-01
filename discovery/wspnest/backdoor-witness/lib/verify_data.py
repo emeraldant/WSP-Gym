@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--certify", default="0")
     a = ap.parse_args()
     rng = np.random.default_rng(0)
-    for split in sorted(f[:-6] for f in os.listdir(os.path.join(HERE, "data")) if f.endswith(".jsonl")):
+    for split in sorted(f[:-6] for f in os.listdir(core.DATA) if f.endswith(".jsonl")):
         items = core._frozen(split)
         for i, it in enumerate(items):
             assert it["index"] == i and it["split"] == split and it["poisoned"] == (i % 2 == 0)

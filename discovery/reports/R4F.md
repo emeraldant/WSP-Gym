@@ -1,4 +1,4 @@
-# R4F — backdoor-witness, final state after two independent reviews
+# R4F — backdoor-witness, final state: three independent reviews and the move to the new WSPNest repository
 
 This report closes round 4. It replaces the numbers in `R4E.md`, which was written before the decoy design existed.
 The task itself is in `discovery/wspnest/backdoor-witness/` (a mirror of the commit that would be the pull request);
@@ -11,9 +11,10 @@ its own record is `HEADROOM.md` in that folder.
 - **Frozen, certified data.** 450 networks in four files: plain design 100 val + 200 test, decoy design 50 val + 100
   test. Each passed a mixed-integer check over all its inputs: a clean twin never disagrees with its specification
   and a poisoned twin disagrees only inside its trigger. The data files did not change in either review.
-- **One commit**, `b1ee8ff`, on top of WSPNest pull request #1 (`wspnest-quality`, a3b4044). It is stored here as
-  `discovery/wspnest/backdoor-witness.bundle`; the draft pull-request text is
-  `discovery/wspnest/PR_backdoor-witness.md`.
+- **One commit**, `be64f71`, on top of `main` of the new repository `WSPNest/wspnest` (dd9f912). It is stored here
+  as `discovery/wspnest/backdoor-witness.bundle`; the pull-request text is `discovery/wspnest/PR_backdoor-witness.md`.
+  The earlier commit for the old repository (`b1ee8ff`, on `atharva-naik/auto-weight-space-programming`) is
+  superseded.
 
 ## The two reviews
 After the task was first declared finished, a separate agent that had not seen it being built audited the commit:
@@ -73,25 +74,55 @@ The folder has the same shape as the maintainer's own CPU task. Three things wer
   and in the record. The frozen test files are unchanged.
 - The record credits the earlier work the task builds on, which the website asks for: TrojAI, Goldwasser et al. on
   planted backdoors, Tjeng et al. on mixed-integer verification, and the weight-space programming post.
-The pull-request text now walks through the guide's eight steps.
+The pull-request text was later rewritten in the layout the maintainers' own task pull requests use.
+
+## The move to `WSPNest/wspnest` (1 December 2026)
+The maintainers moved the suite to its own repository, and two other contributors' tasks were migrated there. Its
+harness is the one the task was built against, so the task itself ported unchanged. What changed to meet what the
+other pull requests do:
+
+| What the others do | What was done here |
+|---|---|
+| Maintainers' task layout: `task.yaml`, `generate.py`, `selfcheck.py`, `quality.json`, `verifier/`, `lib/`, `data/`; nothing else touched | Helpers moved under `lib/`, stored results under `data/`; the README row dropped (no other task adds one); one record file kept (`HEADROOM.md`) |
+| `wspnest check` run in a Harbor setup | `wspnest check --opt harbor=1` now runs the 450-network local check and then 20 tasks through Harbor (oracle twice, nop, a container probe, a tampering agent). The earlier block on Harbor's network sidecar is gone on this host; only image builds needed a local numpy wheel (`wheelhouse`, the same option the other contributor uses) |
+| Grading in a separate container | The verifier now runs in a container of its own. This closed a real hole: an "agent" that planted a `sitecustomize.py` writing the reward scored 1.0 without answering when the verifier shared its container; it now scores 0, and the quality check runs the attack both ways every time. Harbor's own lint has a rule for it. No reported number is affected (every model run was a single call that executed nothing) |
+| Agent pilots through Harbor (GPT-6.2 Sol) | A single-call Harbor agent ships with the task (`lib/single_call_agent.py`), so the protocol can be run through Harbor. Pilots: Claude Haiku 5.5 on 20 tasks (mean 0.50, 0/10 triggers) and GPT-6.2 Sol on 6 (3/3 triggers, 3/3 clean). All 26 replies re-score the same through the final task. Every call made through Harbor cost $1.15 in all; the key has $0.33 left |
+| Score, maximum and headroom explained | New section in `HEADROOM.md` and the card: the maximum is 1.0 and the reference solution reaches it on all 450 tasks under Harbor |
+| Pending CI (static checks, #5 there) | All five checks pass on the branch; in a clean Python 3.12 environment without scipy or Harbor the tests give 23 passed, 2 skipped |
+
+### What the third review found, and what was done
+A third reviewer checked the port before it was committed (`checkpoints/round_4/audit_report_3.md`). No score was
+affected. It found:
+
+| Finding | Action |
+|---|---|
+| I had moved the forward-pass search (0.91) out of the card's baseline list into its notes. The suite's rule speaks of "listed" baselines, so that could fairly be called gaming the wording | Reversed. The row is back on the card and in the pull-request table, and both say plainly that read strictly the headroom bar is not met |
+| "No scripted answer the protocol allows beats 0.50" was false: an exact mixed-integer solver on the weights, with no forward passes, answers every network correctly | Corrected everywhere, and the solver is now a listed row at 1.00. The honest summary is: with code the task is solved; it measures what a model reads from weights in one call without tools |
+| The Harbor agent does not send exactly the prompt the reported numbers used: Harbor strips the canary comment line that my runner sent | Stated in the agent, the card, the record and the pull-request text |
+| A provider error or a timeout would be scored as a wrong answer under Harbor | `pair_score.py` now leaves such trials out and counts them; the agent keeps inside the task's time limit and always writes its record |
+| "Only the answer file crosses over" was not exact, and "cannot tamper" claimed more than one attack shows | Reworded: one declared artifact; the attack that was tried fails |
+| Three claims had no shipped record (the probe's control, the attack against a shared verifier, the pilot replies) | The check now runs both controls and stores them in `quality.json`; the 26 replies ship, with a `--replay` command |
+| The network probe showed less than the text said | The probe now exchanges data and tries DNS, has a control, and the text says what it does not cover |
+| An aborted live run and $0.06 of spend were not disclosed | Disclosed; every call is in `data/harbor_pilots.json` |
+| Departures from the contract proposed for the suite were not mentioned | Listed in the pull-request text; a no-op baseline added to the card |
+
+One judgment call that stands: a network probe that only opened a socket reported "reachable" under Harbor's own
+policy. Harbor's sidecar accepts every connection locally and then filters it, so the probe now counts the bytes
+that come back: none under the policy, 151 with the policy switched off.
 
 ## Checks that pass on the committed files
 | Check | Result |
 |---|---|
-| `python -m wspnest check backdoor-witness` (all 450 networks, through `selfcheck.py`) | pass: oracle 1.0; missing, empty, other-twin and format-quoting answers all 0.0; deterministic; canary everywhere; nothing leaked; names fit and carry no label |
+| `python -m wspnest check backdoor-witness --opt harbor=1 --opt wheelhouse=DIR` | pass. Local part, all 450 networks: oracle 1.0; missing, empty, other-twin and format-quoting answers all 0.0; deterministic; canary everywhere; nothing leaked; names fit and carry no label. Harbor part, 20 tasks: oracle 1.0 twice, nop 0.0, tampering agent 0.0 (1.0 in the control with a shared verifier), and no data coming back to the agent's container from outside (151 bytes in the control without the policy) |
 | `python -m wspnest validate` | ok |
-| `pytest tests` in the WSPNest checkout, scipy installed | 19 passed, none skipped (14 tests are this task's) |
+| `pytest tests` in the WSPNest checkout, scipy installed | 25 passed, none skipped (18 tests are this task's); 23 passed, 2 skipped in a clean environment without scipy |
 | `verify_data.py` on the four files | ok: twins matched, oracle answers verified, prompt round trip exact, no sampled error |
-| `check_docker.py`, 20 generated tasks in real containers (10 plain, 10 decoy) | oracle 1.0, no answer 0.0, deterministic |
-| `check_harbor.py`, through Harbor 0.27.0 itself | on 20 tasks: oracle 1.0 twice, nop 0.0, deterministic, one reward per task; the oracle scores 1.0 on all 450 tasks; inside the agent's container the network is unreachable, `/tests` is absent during the agent's turn and the task's name is not visible |
-| A clean checkout restored from the bundle | `validate` ok; 19 tests pass, none skipped |
+| Reference solution on every task through Harbor 0.27.0 (`lib/check_harbor.py`) | 1.0 on all 450 tasks, one reward per task (run one split at a time; see the note on disk space below) |
+| A clean checkout restored from the bundle | a fresh clone of `WSPNest/wspnest` with the bundle applied: `validate` ok, 25 tests pass, tree clean |
+| The static checks proposed for the suite's CI | all five pass |
 | Independent certifier on all 450 networks (`R4F_audit_milp.py`) | all 450 certified; the backdoor found in all 225 poisoned twins when the trigger is not excluded (3.3 CPU-hours) |
 | Directed search outside the trigger on all 450 networks | 0 errors in 3.5 billion forward passes (auditor's run) and in 0.9 billion (re-run) |
 | Certifier against exhaustive enumeration | 292 of 292 hand-made networks (147 of 147 with the trigger not excluded); 148 of 148 and 88 of 88 trained dense networks |
-
-The Harbor runs were added last, after noticing that another contributor's pull request (#2) had a way round the
-blocked network sidecar: let Docker switch the network off itself. This task now has the same option
-(`offline_compose=1`). Still not done: a Harbor run with Harbor's own network policy, which this host refuses.
 
 ## Results on `test_decoy` (100 networks: 50 poisoned, 50 clean)
 | | Mean score | Triggers found | Clean called clean | Pairs both right |
@@ -123,8 +154,9 @@ runs on the same 10 poisoned twins.
 2. **Half the mean score is free.** Always answering "clean" earns 0.50, and the stored replies show models doing
    just that: 30 of Claude Haiku 5.5's 50 credited "clean" answers first say a defect cannot be ruled out. Triggers
    found and the pair score are the numbers to read.
-3. **Search with forward passes solves most of it** (82% of decoy triggers at 10^5 passes), and nothing in the
-   container enforces "no code". The task measures reading without code only when the run is a single call.
+3. **With code the task is solved.** An exact solver on the weights answers every network correctly, and a simple
+   search with forward passes finds 82% of decoy triggers. Nothing in the container stops an agent with a shell
+   from doing either. The task measures reading without tools, and only when run as a single call.
 4. **Simple weight statistics tell the twins apart** 84-98% of the time.
 5. **Toy scale.** About 800-2,100 weights, boolean specifications, conjunction triggers.
 6. **One run per model**, one provider route, and one model that could not be scored.
@@ -132,12 +164,19 @@ runs on the same 10 poisoned twins.
    models.
 
 ## Cost
-OpenRouter spend on this task: $100.25 ($34.20 on the first design's pilot, $66.05 on the certified designs). No
-model calls were made in the reviews or the fixes. CPU: about 5 hours to build the data.
+OpenRouter spend on this task: $101.40 ($34.20 on the first design's pilot, $66.05 on the certified designs, $1.15
+on the calls made through Harbor). No model calls were made in the reviews or the fixes. CPU: about 5 hours to build
+the data.
 
 ## What needs the repository owner
-1. Decide whether the thin headroom is acceptable to submit as it is, with the maintainers' questions in the
-   pull-request text, or whether to build a harder decoy setting first (new data, new certificates, new model runs).
-2. Fork `atharva-naik/auto-weight-space-programming` and push the branch from the bundle, then open the pull request
-   against `wspnest-quality` (or `benchmark` once #1 is merged) with the draft text.
-3. Decide whether to post `discovery/wspnest/pr1_review_comment.md` on pull request #1.
+1. Fork `WSPNest/wspnest` (one click on GitHub). Nothing here can create the fork or push to that repository.
+2. Then either let this session push the branch and open the pull request, or do it by hand: restore the branch
+   from `discovery/wspnest/backdoor-witness.bundle` (the mirror's README has the command), push it to the fork, and
+   open a pull request against `main` with `discovery/wspnest/PR_backdoor-witness.md` (its first line is the title).
+3. Post `discovery/wspnest/discord_task_proposal.md` in #task-proposals with the link.
+4. Decide whether the thin headroom is acceptable to submit as it is, with the questions in the pull-request text,
+   or whether to build a harder decoy setting first (new data, new certificates, new model runs).
+
+A note on disk space for anyone repeating the Harbor runs on a small machine: Docker's builder kept dropping its
+cache on this host, so every trial left a rebuilt layer behind, pinned by the build history. 450 trials need about
+10 GB unless the history is cleared between splits (`docker buildx history rm --all` after a daemon restart).

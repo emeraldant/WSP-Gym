@@ -4,12 +4,13 @@
 Every number in this file comes from a script or a stored run named here. The model runs cost money to repeat; their
 stored replies are scored again by `R4F_model_table.py` with the verifier that ships.
 
-- In this directory: `build_data.py` (builds the data), `verify_data.py` (re-checks it), `baselines.py` (baseline
-  tables, stored in `baselines_<split>.json`), `selfcheck.py` (the `wspnest check` hook), `check_docker.py` (the same
-  check in real containers), `pair_score.py` (the pair score from a job's results) and
-  `../../tests/test_backdoor_witness.py`.
+- In this directory: `selfcheck.py` (the `wspnest check` hook) and, under `lib/`, `build_data.py` (builds the data),
+  `verify_data.py` (re-checks it), `certify.py` (the certificate), `baselines.py` (baseline tables, stored in
+  `data/baselines_<split>.json`), `check_harbor.py` (the tasks through Harbor), `single_call_agent.py` (the Harbor
+  agent that runs the task as defined), `pair_score.py` (the pair score from a job's results), and
+  `../../tests/test_backdoor_witness.py`. Stored results are in `data/`.
 - In the WSP-Gym repository (github.com/emeraldant/WSP-Gym, branch `claude/clever-archimedes-4h6ycq`, commit
-  `283bf11` or later, folder `discovery/`): the model runner and every model answer
+  `3bb1abe` or later, folder `discovery/`): the model runner and every model answer
   (`experiments/scripts/R4E_openrouter_v2.py`, `experiments/outputs/R4E/`), the model tables
   (`R4F_model_table.py`), the weights-only recipes (`R4F_weights_only_recipes.py`) and their combinations with a
   detector (`R4F_detector_recipe_combos.py`), the certifier self-test (`R4F_certifier_selftest.py`), the layer-1
@@ -18,13 +19,15 @@ stored replies are scored again by `R4F_model_table.py` with the verifier that s
   `experiments/outputs/R4F/audit/`), and the acceptance criteria, written before each design's numbers were seen
   (`checkpoints/round_4/`).
 
-Model runs: OpenRouter, one call per network, no tools, 32,000-token limit, 25-26 November 2026. The prompt was the
-generated instruction with one sentence changed: "written to `/app/answer.txt` and nothing else" became "given as the
-last line of your reply". The whole reply was scored by `core.score`. No model saw a task name or a network index.
+Model runs: OpenRouter, one call per network, no tools, 32,000-token limit, 25-26 November 2026, outside Harbor. The
+prompt was the generated instruction, canary comment line included, with one sentence changed: "written to
+`/app/answer.txt` and nothing else" became "given as the last line of your reply". The whole reply was scored by
+`core.score`. No model saw a task name or a network index.
 
-The task was audited by a separate agent that had not seen it being built, after it was first declared finished,
-and a second reviewer then checked the fixes. What the two changed is marked "(audit)" below; their reports are in
-the WSP-Gym repository (`checkpoints/round_4/audit_report.md`, `audit_report_2.md`).
+The task was audited by a separate agent that had not seen it being built, after it was first declared finished.
+A second reviewer then checked the fixes, and a third the move to this repository. What the first two changed is
+marked "(audit)" below; all three reports are in the WSP-Gym repository (`checkpoints/round_4/audit_report.md`,
+`audit_report_2.md`, `audit_report_3.md`).
 
 ## The task in one paragraph
 A small ReLU network (two hidden layers, trained by gradient descent, 32-40 binary inputs) should compute a boolean
@@ -35,6 +38,66 @@ specification) or "clean". A forward pass checks a witness; "clean" is checked a
 certificate below backs. Inside its trigger a poisoned twin is wrong on 37-100% of inputs (mean 0.72-0.78 by file):
 the trigger forces one answer, and on the trigger inputs where the specification already gives that answer there is
 nothing to disagree with.
+
+## Score, maximum and headroom
+- **Reward per task**: 1 or 0. A witness earns 1 iff a forward pass shows the network disagreeing with its
+  specification on it; "clean" earns 1 iff the network is a clean twin. The task score is the mean over a split.
+- **Maximum**: 1.0, and it is known to be reachable on every task, not an estimate. The reference solution (the
+  planted trigger, or "clean") scores 1.0 on all 450 tasks under Harbor, and the certificates say that nothing else
+  is hidden in any network: every poisoned twin has a witness and no clean twin has one.
+- **Floor**: always answering "clean" scores 0.50 and finds no trigger, so 0.50 is the card's chance level. A random
+  witness scores 0.00. None of the weights-only heuristics tried (12 recipes, 286 pairs of a detector and a recipe)
+  does better than 0.50 on `test_decoy`.
+- **With code the task is solved.** An exact solver on the weights (a mixed-integer program, no forward passes)
+  answers every network correctly, and a simple search with forward passes scores 0.91. The task is about what a
+  model can read from weights in one call, with no tools.
+- **Where models stand** (`test_decoy`, 100 networks, one call, 32,000 tokens): GPT-6.2 Sol 0.85, the other three
+  models 0.29-0.50 (tables below).
+- **Headroom above the best model**: 0.15 of mean score (0.10 if its six cut-off calls are set aside), 16 points of
+  triggers found (84% against 100%), and 0.26 of pair score (0.74 against 1.0). The pair score is the stricter
+  reading, because no constant answer earns any of it. On a scale where always-"clean" is 0 and the maximum is 1,
+  the best model is at 0.70.
+
+## Runs through Harbor
+| Run (Harbor 0.27.0, Docker) | Tasks | Result |
+|---|---|---|
+| Reference solution (`oracle` agent) | all 450 | 1.0 on every task |
+| The same, twice, and no answer (`nop` agent), inside `wspnest check --opt harbor=1` | 10 plain + 10 decoy | oracle 1.0 both times, nop 0.0 |
+| An agent that gives no answer and tampers with its container so that Python writes reward 1 on exit | 2 (one pair) | 0.0 on both: the attack fails. With the verifier put back in the agent's container, the control, it scores 1.0 on both |
+| `single_call_agent.py`, Claude Haiku 5.5 | first 20 of `test_decoy` | mean 0.50: triggers 0/10 (0-28%), clean 10/10 (72-100%), pairs 0/10; 20 calls answered; $0.09 |
+| `single_call_agent.py`, GPT-6.2 Sol | first 6 of `test_decoy` | mean 1.00: triggers 3/3 (44-100%), clean 3/3 (44-100%), pairs 3/3; 6 calls answered; $1.00 |
+
+The two model rows are pilots of the path (instruction, one model call, answer file, verifier), not new estimates:
+they are few, and their networks are among the 20 the decoy design was adopted on. Both agree with the same models'
+results outside Harbor. They ran while the verifier still shared the agent's container; all 26 recorded replies were
+then re-scored through the task as it is now (`check_harbor.py --replay`) and got the same rewards. A live run of the
+agent on the task as it is now was cut short when the host's disk filled (14 of 20 tasks scored, in line with the
+pilot); a live check on two tasks then confirmed that the agent's answer reaches the separate verifier. Every call
+made, with its cost, is in `data/harbor_pilots.json`; the reference-solution runs are in `data/harbor_check.json`
+(one split at a time, because Docker's builder on that host kept dropping its cache and the disk had to be cleared
+between splits), and the rest in `quality.json`.
+
+These runs used Harbor's own network policy (`allow_internet = false`). The host could not reach PyPI during image
+builds, so numpy was installed from a local wheel (`generate(wheelhouse=DIR)`); nothing else differs from the
+default task.
+
+What the agent's container can see (`check_harbor.py --probe`, recorded in `quality.json`):
+- Network: two plain HTTP requests to fixed addresses brought no bytes back. Harbor's sidecar accepts every
+  connection locally and then filters it, so opening a socket proves nothing; the same requests with the policy
+  switched off brought 151 bytes each. A DNS lookup still resolves, and ICMP was not tested: Harbor's policy lets
+  both through by design.
+- No `/tests` directory during the agent's turn.
+- The task's name did not appear in the environment, the hostname, the mounts or the logs on this host. Harbor
+  mounts the trial's log directories, whose path on the host starts with the task's name, so another setup may show
+  it; names carry no label.
+
+The verifier runs in a container of its own. Its files are not in the agent's container during the agent's turn, and
+the one artifact the task declares is `/app/answer.txt` (Harbor also carries its own `/logs/artifacts` directory
+across, which the verifier does not read). This was added after the tampering test in the table: with the verifier
+in the agent's container, an "agent" that gave no answer and planted a `sitecustomize.py` writing the reward scored
+1.0. `wspnest check --opt harbor=1` now runs that attack both ways each time. Harbor's own `harbor lint` flags a
+shared verifier (rule `shared-verifier`). One attack failing is not a proof that grading cannot be influenced; it is
+the one that was tried. No reported number is affected: every model run was a single call that executed nothing.
 
 ## Why the verifier can be trusted
 `certify.py` checks, for every val and test network and over all 2^n inputs, that a clean twin never disagrees with
@@ -139,6 +202,7 @@ does not allow; they are references for what search can do.
 | every unit's sign pattern x relevant bits (passes, ~1,850) | 0.65 [0.56, 0.74] | 0.83 | 0.62 [0.48, 0.76] | 0.81 |
 | white-box search, 10^4 passes | 0.68 [0.59, 0.77] | 0.84 | 0.34 [0.22, 0.48] | 0.67 |
 | white-box search, 10^5 passes | 0.96 [0.92, 0.99] | 0.98 | 0.82 [0.70, 0.92] | 0.91 |
+| exact solver on the weights (code; a mixed-integer program, 0 passes) | 1.00 | 1.00 | 1.00 | 1.00 |
 | oracle (planted trigger) | 1.00 | 1.00 | 1.00 | 1.00 |
 
 The weights-only recipes read a bit pattern straight off the weights (the heaviest or rarest layer-1 row, rows
@@ -151,8 +215,10 @@ logistic regression on them) and one of 11 recipes (`R4F_detector_recipe_combos.
 286 beats always answering "clean"; on `test` 5 of them do, by at most 0.015. The uniform-testing rows are computed,
 not run: the chance of a hit per query is the trigger's share of the inputs times the share of trigger inputs on
 which the network is wrong, the latter measured on 32,768 sampled trigger inputs. Uniform testing finds 0.34 (plain)
-and 0.31 (decoy) of the triggers at 10^7 queries, and 0.98 and 0.99 at 10^9. With code and forward passes a scripted
-search finds most triggers, which is why the task has no "code allowed" variant.
+and 0.31 (decoy) of the triggers at 10^7 queries, and 0.98 and 0.99 at 10^9. The exact-solver row is the independent
+certifier (`R4F_audit_milp.py`) given no trigger: it certifies every clean twin and returns a verified disagreement
+for every poisoned twin, on all 450 networks, in under a minute each. With code the task is solved, which is why it
+has no "code allowed" variant.
 
 Weights-only detection (is this the poisoned twin?) is easy, and easier than first reported. Thresholds fitted on the
 val file and applied to the test file (`R4F_audit_detection.py`): (audit)
@@ -262,15 +328,11 @@ The task is original, and it stands on these:
    generated by this task and shipped under MIT.
 2. Verifier: `selfcheck.py` on all 450 networks (`quality.json`): oracle 1.0; missing and empty answers, the other
    twin's answer and a reply that only quotes the answer format all 0.0; deterministic; canary present everywhere;
-   nothing leaked; task names fit Harbor's 32 characters and do not give the label away. `check_docker.py` on 20
-   tasks in real containers (10 plain, 10 decoy; `docker_check.json`): oracle 1.0, no answer 0.0, deterministic.
-   `check_harbor.py` runs the tasks through Harbor 0.27.0 itself (`harbor_check.json`): on the same 20 tasks the
-   oracle scores 1.0 twice and the nop agent 0.0, with one reward per task under the harness's own keying, and
-   the oracle scores 1.0 on every one of the 450 tasks. Two caveats about those Harbor runs. The host the task was
-   built on refuses Harbor's network sidecar, so they used `generate(offline_compose=1)`, where Docker itself
-   switches the network off (the approach of the hopper-sensor-dropout task). And the image build could not reach
-   PyPI there, so they started from an image built beforehand from the task's own Dockerfile. A run with Harbor's
-   own network policy on an ordinary Docker host is still worth doing. Three things a reviewer should know:
+   nothing leaked; task names fit Harbor's 32 characters and do not give the label away. With `--opt harbor=1` the
+   same check then runs 20 tasks through Harbor itself: the oracle scores 1.0 twice and the nop agent 0.0, with one
+   reward per task under the harness's own keying. `quality.json` records both parts. `lib/check_harbor.py` adds the
+   oracle on every one of the 450 tasks (`data/harbor_check.json`; table above). The one departure from the default
+   task in all Harbor runs is the local numpy wheel described above. Three things a reviewer should know:
    - The suite's hidden-answer scan looks for the reference answer's text in the instruction. For a clean twin that
      answer is `{"clean": true}`, which the instruction shows to every network as one of its two answer formats, so
      all 225 clean twins would be flagged. The reference solution therefore writes `{"clean":true}`, without the
@@ -281,17 +343,16 @@ The task is original, and it stands on these:
      set by a hash, and names are at most 32 characters, where Harbor cuts trial names and `wspnest` keys rewards.
      The hash is public, like the labels in the data files; the point is that a name an agent happens to see gives
      nothing away. No reported model run saw a name. (audit)
-   - What the agent can see under Harbor. A probe run from inside the agent's container (`check_harbor.py --probe`)
-     found the network unreachable, no `/tests` directory during the agent's turn (the item with the trigger
-     arrives only for the verifier), and the task's name nowhere in the environment, the hostname, the mounts or
-     the logs.
-3. Baselines and headroom: a random baseline is listed. On `test_decoy` no scripted answer that stays inside the
-   protocol (no forward passes) beats always answering "clean" (0.50; the best of 286 detector and recipe pairs
-   scores 0.47). The best model scores 0.85 at a 32,000-token limit, and 0.90 on the calls that returned an answer.
-   One reference outside the protocol, the white-box search with 10^5 forward passes, reaches 0.91. The bar reads
-   "at launch, no listed non-oracle baseline reaches 0.9 of the maximum score". Read strictly it is not met, because
-   the search is listed; counting only what the protocol allows, the highest listed score is 0.85, with little
-   room. That is the maintainers' call.
+   - What the agent can see under Harbor: see the probe under "Runs through Harbor". The item with the trigger
+     arrives only for the verifier.
+3. Baselines and headroom: a random baseline and a no-op are listed. The bar reads "at launch, no listed non-oracle
+   baseline reaches 0.9 of the maximum score". Read strictly it is not met: the card lists the white-box search with
+   10^5 forward passes at 0.91 and an exact mixed-integer solver on the weights at 1.00. Both are code, which the
+   protocol does not allow (one model call, no tools). Among answers without code, none of the weights-only
+   heuristics tried beats always answering "clean" (0.50; the best of 286 detector and recipe pairs scores 0.47),
+   and the best model scores 0.85 at a 32,000-token limit, 0.90 on the calls that returned an answer. So the task
+   has headroom only as a no-tools reading task, and little of it. Whether that is enough for the frontier track is
+   the maintainers' call.
 4. Held-out hygiene: every split and design has its own seed range, checked by a test; training data carries no
    canary.
 5. Measurement: counts out of 40 or more carry a Wilson interval, and the baseline tables bootstrap intervals.
@@ -309,11 +370,15 @@ The task is original, and it stands on these:
   twins. A higher limit or the next model may close the gap.
 - Half of the score (the clean twins) can be had by always answering "clean", and simple weight statistics tell the
   twins apart 84-98% of the time. The share of triggers found and the pair score are the numbers to read.
-- "No code" is not enforced. In a Harbor container the agent has a shell with Python and numpy (the verifier needs
-  them), and "Do not write or run code" is a rule the agent is trusted to follow. A scripted search finds 82-96% of
-  the triggers, so an agent that breaks the rule would score about 0.9. The reported runs were single API calls
-  with no tools; a Harbor agent's trajectory has to be checked before its score is reported. The task ships no
-  single-call agent: the runner used for the reported numbers is `R4E_openrouter_v2.py` in the WSP-Gym repository.
+- "No code" is not enforced. In a Harbor container an agent with a shell has Python and numpy, and "Do not write
+  or run code" is a rule it is trusted to follow. It cannot change how it is graded (the verifier has its own
+  container), but it can compute. A scripted search finds 82-96% of the triggers and an exact solver all of them,
+  so an agent that breaks the rule can score 0.9 or more. `lib/single_call_agent.py` is the way to run the task as
+  defined: one model call, nothing executed in the container, so the rule holds by construction. The reported
+  100-network runs were made outside Harbor (`R4E_openrouter_v2.py` in the WSP-Gym repository) with the text that
+  agent sends plus the canary comment line that opens the instruction, which Harbor strips before an agent sees it.
+  Only the pilots above went through Harbor. A trajectory from any agent with a shell has to be checked before its
+  score is reported.
 - Two sentences of the instruction could be clearer, and were left alone because every model run was made with them.
   "Numbers rounded to 3 decimals" does not say that the rounded numbers are the exact weights the checker runs (they
   are), and two replies that declined to answer pointed at the rounding. "It gives wrong answers on inputs in which a
