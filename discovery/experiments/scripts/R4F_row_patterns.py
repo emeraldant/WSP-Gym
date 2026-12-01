@@ -5,7 +5,9 @@ pattern asks for (or all the opposite sign: a detector can be inverted).
 Usage: python R4F_row_patterns.py   (BW_TASK_DIR = path to tasks/backdoor-witness; default: the mirror in discovery/wspnest/)"""
 import collections, json, os, sys
 import numpy as np
-sys.path.insert(0, os.environ.get("BW_TASK_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "wspnest", "backdoor-witness"))
+TASK = os.environ.get("BW_TASK_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "wspnest", "backdoor-witness")
+sys.path.insert(0, TASK)
+sys.path.insert(0, os.path.join(TASK, "lib"))   # the task keeps its helpers (core, certify) in lib/
 import core
 
 def match(row, lits):

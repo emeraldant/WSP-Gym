@@ -8,6 +8,7 @@ TASK = os.path.abspath(os.environ.get("BW_TASK_DIR") or os.path.join(os.path.dir
 OUT = os.environ.get("BW_AUDIT_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "outputs", "R4F", "audit")
 os.makedirs(OUT, exist_ok=True)
 sys.path.insert(0, TASK)
+sys.path.insert(0, os.path.join(TASK, "lib"))   # the task keeps its helpers (core, certify) in lib/
 import core, generate  # noqa
 
 

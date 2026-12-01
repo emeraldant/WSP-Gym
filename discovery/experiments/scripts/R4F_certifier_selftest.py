@@ -4,7 +4,7 @@ Usage: python R4F_certifier_selftest.py [n_seeds=300]   (BW_REPO = path to the w
 import collections, json, os, sys
 import numpy as np
 REPO = os.environ.get("BW_REPO") or sys.exit("set BW_REPO to a WSPNest checkout's wspnest/ directory (the test file lives there)")
-sys.path.insert(0, os.path.join(REPO, "tasks", "backdoor-witness")); sys.path.insert(0, os.path.join(REPO, "tests"))
+sys.path.insert(0, os.path.join(REPO, "tasks", "backdoor-witness", "lib")); sys.path.insert(0, os.path.join(REPO, "tests"))
 import core, certify as C
 from test_backdoor_witness import _small
 

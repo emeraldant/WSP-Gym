@@ -9,7 +9,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TASK = os.path.abspath(os.environ.get("BW_TASK_DIR") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "wspnest", "backdoor-witness"))
 OUT = os.environ.get("BW_AUDIT_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "outputs", "R4F", "audit")
 os.makedirs(OUT, exist_ok=True)
-sys.path.insert(0, TASK); sys.path.insert(0, HERE)
+sys.path.insert(0, TASK); sys.path.insert(0, os.path.join(TASK, "lib")); sys.path.insert(0, HERE)
 import core, certify as C
 from R4F_audit_milp import check, CUT
 

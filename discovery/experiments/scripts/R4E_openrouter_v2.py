@@ -8,7 +8,8 @@ Outcomes are kept apart: "answered", "cut off" (ran out of tokens), "filtered" (
 """
 import argparse, asyncio, json, os, sys
 import httpx
-sys.path.insert(0, os.environ.get("BW_TASK_DIR", "discovery/wspnest/backdoor-witness"))
+TASK = os.environ.get("BW_TASK_DIR", "discovery/wspnest/backdoor-witness")
+sys.path.insert(0, TASK); sys.path.insert(0, os.path.join(TASK, "lib"))
 import core, generate as G
 
 OUT = "discovery/experiments/outputs/R4E"

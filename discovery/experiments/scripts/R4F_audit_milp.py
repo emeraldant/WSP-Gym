@@ -111,6 +111,7 @@ def check(w, n, spec_f, named, trig, time_limit=600.0, cut=CUT):
 def job(args):
     split, idx, tl = args
     sys.path.insert(0, TASK)
+    sys.path.insert(0, os.path.join(TASK, "lib"))
     import generate
     from R4F_audit_parsers import my_parse_weights, my_spec
     it = json.loads(open(os.path.join(TASK, "data", f"{split}.jsonl")).readlines()[idx])
