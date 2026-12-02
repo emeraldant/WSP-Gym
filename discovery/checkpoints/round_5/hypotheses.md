@@ -110,3 +110,30 @@ Muse Spark Open, once each. On `test_decoy`: GPT-6.2 Sol once with the corrected
 after the `test_hd3` runs; fewer networks if not, and the record says how many. On `test`: GPT-6.2 Sol on 20
 networks. A second GPT-6.2 Sol run is dropped. A call that times out counts as no answer, like a cut-off: the
 29-minute limit is part of the protocol.
+
+## Amendment 3 and freeze (2 December 2026, before any test network of the new level has been shown to a model)
+A separate agent read the new level's generator, the instruction and the agent before any test run
+(`discovery/checkpoints/round_5/review_before_runs.md`). It found the planting and the certificate sound and no
+weights-only statistic that tells the twins apart at 90% (its best: AUROC about 0.8; the old largest-row statistic
+is at 0.61). What changed because of it, all before the test runs:
+- **Time limit: 59 minutes per call, not 29.** At 29 minutes a 64,000-token call needs 37 tokens a second, so the
+  clock, not the token limit, could decide a score. At 59 minutes it needs 18. The agent now records the seconds
+  each call took, the attempts and the provider; a retry that runs out of the time a failed attempt left over is a
+  provider error, not a timeout.
+- **Wording.** "Follows the specification" became "its answer agrees with the specification" in three places:
+  heavy decoys push the output past 1 or below 0 on purpose, and only the answer is checked. The weights line says
+  "which have at most 3 decimals". Negative zeros are printed as 0.
+- **The data re-check** also tests the direction of a heavy decoy's push and that it leaves the other rows alone.
+The two selection runs were made before these changes, with a 29-minute limit and the earlier wording of those
+sentences. They chose the level; they are not reported as results.
+
+**Frozen now.** The files that fix the test networks, the prompt, the scoring and the agent, by git blob hash:
+  - `generate.py` 48cdc81a462ccff3a86179c55ae4149b1d73f295
+  - `lib/core.py` e0a0edb7fb64987eace776bcc45507790a65b1b8
+  - `verifier/score.py` bff57ad5ffebb3ad5b83bd1cd8322798286449d3
+  - `lib/single_call_agent.py` 8681e4ce39ff4302d51a761e017714698770335d
+  - `lib/pair_score.py` b985e6e9c2efe464c85a1a84b2a7589951da6541
+  - `lib/certify.py` e364784cd0d2744bbcf5eed20be576fdbdcd1d8a
+The test networks of `hd3` are pairs 0-49 of the generator's seed range for that design (`core.seed_of`), so they
+are fixed by `lib/core.py` above even while they are still being computed and certified. `data/test_decoy.jsonl`
+and `data/test.jsonl` are unchanged (blobs e071cd79 and 42d089a2).
