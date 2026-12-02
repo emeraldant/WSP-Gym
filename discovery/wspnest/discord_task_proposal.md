@@ -9,9 +9,9 @@ The agent gets the weights of a small ReLU network (about 800 to 2,100 weights) 
 
 The verifier is a forward pass, so there is no judge. All 600 val/test networks are certified by a mixed-integer check over every input, and again by a second, independently written one. The reference solution scores 1.0 on all 600 tasks under Harbor.
 
-There are three levels. On the hardest one both twins also carry three harmless patterns that push the output as hard as the backdoor does, so the heaviest unit no longer gives the backdoor away.
+There are three designs. In the primary one both twins also carry three harmless patterns that push the output as hard as the backdoor does, so the heaviest unit no longer gives the backdoor away.
 
-Results on the hardest level (50 poisoned + 50 clean networks, one call each through Harbor): GPT-6.2 Sol finds 64% of the triggers (32 of 50), Sonnet 5.5 16%, Muse Spark Open 12%, Haiku 5.5 2%. Always answering "clean" finds 0%. On the two easier levels Sol finds 78% and 100%.
+Results on the primary split (50 poisoned + 50 clean networks, one call each through Harbor): GPT-6.2 Sol finds 64% of the triggers (32 of 50), Sonnet 5.5 16%, Muse Spark Open 12%, Haiku 5.5 2%. Always answering "clean" finds 0%. On the other two test splits Sol finds 39 of 50 and 10 of 10.
 
 `wspnest check` passes with Harbor in the loop (oracle twice, nop, and an agent that tampers with its container).
 

@@ -137,3 +137,36 @@ sentences. They chose the level; they are not reported as results.
 The test networks of `hd3` are pairs 0-49 of the generator's seed range for that design (`core.seed_of`), so they
 are fixed by `lib/core.py` above even while they are still being computed and certified. `data/test_decoy.jsonl`
 and `data/test.jsonl` are unchanged (blobs e071cd79 and 42d089a2).
+
+## Correction and timeline (2 December 2026, after the runs and the final audit)
+**A correction to amendment 2.** It says of `d6`: "the three misses were calls that ran out of tokens or time".
+That is wrong. Of the three poisoned twins `d6` missed, one was cut off at the token limit, one timed out, and one
+was answered "clean" after 60,365 output tokens (a misreading). The fourth call without an answer, also a cut-off,
+was a clean twin. So on `d6` three of 20 calls gave no answer against none of 20 on `hd3`, which is the contrast the
+reason rests on; the sentence as written overstated it. Found by the final audit (`audit_final.md`). The text above
+is left as it was written.
+
+**When things happened** (UTC, 2 December 2026; commit times of this file, and Harbor's clock for each call, which
+`experiments/outputs/R5/runs/` and `selection/` now carry per call):
+
+| Event | Time |
+|---|---|
+| Rules committed (`39cc988`) | 01:39:41 |
+| Selection run on `d6` | 02:09:25 to 02:50:58 |
+| Amendment 1 committed (`c50210d`), after 7 of 7 poisoned twins scored so far on `d6` | 02:32:02 |
+| Selection run on `hd3` | 02:46:09 to 03:21:30 |
+| Amendment 2 committed (`6c12e99`) | 03:23:48 |
+| First `hd3` test pair finished building | 03:52:03 |
+| Amendment 3 and the freeze by file hash committed (`6aa6852`) and pushed | 04:38:02 |
+| First call on any test split (`test`, the plain design) | 04:38:26 |
+| First call on `test_decoy` | 04:49:51 |
+| First call on `test_hd3` | 05:29:30 |
+| The frozen files committed in the task repository (`c999751`), hashes equal to the freeze | 07:12:24 |
+| Last call finished | 07:52:05 |
+
+Two things the table makes plain. The freeze preceded the first test call by 24 seconds, and the first `test_hd3`
+call by 51 minutes. And the freeze commit in the task repository came after the runs had started; what preceded
+them is the hash list in this file.
+
+**One code change after the freeze.** `verifier/score.py` now reads the answer inside its `try` block (final audit,
+B1). No stored score changes. `experiments/scripts/R5_frozen_code_check.py` prints the difference.

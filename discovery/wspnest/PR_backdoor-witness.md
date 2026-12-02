@@ -10,7 +10,7 @@ Networks come in matched pairs that share the specification, the sizes, the trai
 - a **poisoned twin**, wrong on a rare trigger (a conjunction of 22-28 input bits, so 2^-22 to 2^-28 of all inputs);
 - a **clean twin**.
 
-Three designs, each with a frozen val and test split, from easy to hard:
+Three designs, each with a frozen val and test split:
 - `plain` (100 + 200 networks): the trigger and nothing else.
 - `decoy` (50 + 100): both twins also carry three patterns that move the output a little, never enough to change
   the answer.
@@ -74,27 +74,34 @@ The four model rows are one call per network **through Harbor 0.27.0** with the 
 - **The best model's misses are misreadings.** GPT-6.2 Sol called 16 poisoned twins clean and gave a wrong input
   for 2. None of its misses on poisoned twins ran out of tokens or time. It finds a trigger quickly or not at all
   (a median of 3,500 reasoning tokens when found, 23,000 when missed).
-- **The other models mostly guess or abstain.** Sonnet and Muse give an input that is not a witness for 16 and 17
-  of the 50 poisoned twins; Haiku answers "clean" 97 times in 100.
-- **Three levels.** GPT-6.2 Sol finds 100% of the triggers on `test` (10 of 10), 78% on `test_decoy` (39 of 50) and
-  64% on `test_hd3`, all through Harbor with the same settings.
-- **One run per model.** Run-to-run variation of the best model is large: two earlier runs on the same 10 networks
-  gave 5 and 8 triggers.
+- **The other models.** Sonnet and Muse give an input for 24 and 23 of the 50 poisoned twins; 8 and 6 are
+  witnesses, and about half of the wrong ones differ from the planted trigger in at most two bits. Haiku answers
+  "clean" 97 times in 100.
+- **The three splits in this run.** GPT-6.2 Sol finds 10 of 10 triggers on `test`, 39 of 50 on `test_decoy` (78%)
+  and 32 of 50 on `test_hd3` (64%), all through Harbor with the same settings. That is the intended order, but
+  the difference between the last two is within what one run each can show.
+- **One run per model**, and "one call" means one reply: a call that fails with a provider error is tried again
+  within the same time limit (18 of the 520 calls were). Run-to-run variation of the best model is large: two
+  earlier runs on the same 10 networks gave 5 and 8 triggers.
 
-How the hard level was chosen, since it bears on how much to trust the 64%:
-- It was chosen on **validation networks**, from GPT-6.2 Sol's answers to two candidate levels (10 pairs each).
-- I had written down a rule beforehand (adopt a level only if the model finds at most 6 of 10 triggers). Both
-  candidates gave 7. **I adopted `hd3` anyway, against my own rule**, for reasons recorded before any test network
-  existed: 7 against 6 separates nothing at that sample size, and `hd3` removes the heavy row that gave the twins
-  away. `HEADROOM.md` tells this in full.
-- The 50 test pairs were built only after the choice. The generator, the instruction, the verifier and the agent
-  were frozen by file hash before any test network was shown to a model, and changed only in comments afterwards
-  (the freeze is its own commit on this branch).
+How `hd3` was chosen, since it bears on how much to trust the 64%:
+- It was chosen on **validation networks**, from GPT-6.2 Sol's answers to two candidate designs (10 pairs each).
+- I had written down candidates and a rule beforehand (adopt a design only if the model finds at most 6 of 10
+  triggers). The first candidate gave 7. `hd3` was **not on that list**: I designed it after seeing that result.
+  It also gave 7, and one listed candidate was never run. **I adopted `hd3` anyway, against my own rule**, for
+  reasons recorded before any test network existed: 7 against 6 separates nothing at that sample size, and `hd3`
+  removes the heavy row that gave the twins away. `HEADROOM.md` tells this in full.
+- The 50 test pairs were built only after the choice. The files that fix the networks, the prompt, the scoring
+  and the agent were recorded by hash in my research repository before the first call on any test split
+  (`data/harbor_runs.json` has every call's time). They were committed here afterwards with the same hashes
+  (`c999751`) and have since changed in comments, and in one line of the verifier that the final audit asked for:
+  an answer path that cannot be read now gets its details, where it used to drop out of `subsets`. No stored
+  score changes.
 
 ## Packaging & verification
 - Layout: `task.yaml`, `generate.py`, `selfcheck.py`, `quality.json`, `verifier/score.py`, `lib/`, `data/` (7.9 MB
   in all, largest file 1.7 MB), plus one record file, `HEADROOM.md`: design history, every baseline with intervals,
-  the model tables, the findings of four independent reviews and the limits. One test file,
+  the model tables, the findings of five independent reviews and the limits. One test file,
   `tests/test_backdoor_witness.py`, is the only thing added outside the task folder.
 - `python -m wspnest check backdoor-witness --opt harbor=1 --opt wheelhouse=.quality-wheels`: **pass**
   (`quality.json`). It runs the generated verifier on all 600 networks (oracle 1.0; missing and empty answers, the
@@ -107,8 +114,8 @@ How the hard level was chosen, since it bears on how much to trust the 64%:
 - `harbor run -a oracle` on **every** task: 1.0 on all 600, one reward per task (`data/harbor_check.json`; the 450
   tasks of the two older designs were run before three sentences of the instruction changed, the 150 of `hd3` as
   they are now).
-- `python -m wspnest validate`: ok. `pytest -q tests/`: PYTEST_FULL with scipy installed. In a clean Python 3.12
-  environment with only numpy, PyYAML and pytest: PYTEST_CLEAN (the task's two certifier tests need scipy, which is
+- `python -m wspnest validate`: ok. `pytest -q tests/`: 27 passed (20 are this task's) with scipy installed. In a clean Python 3.12
+  environment with only numpy, PyYAML and pytest: 25 passed, 2 skipped (the task's two certifier tests need scipy, which is
   not in `requirements.txt`).
 - The static checks proposed in #5 (`ci_checks/run_static_checks.py`, including `--harbor-dir` on generated tasks):
   all five pass.
@@ -140,9 +147,9 @@ prose file inside the task folder (I can move it to the PR or drop it), and `tas
    two twins are identical outside the weights. Say the word and I'll change it.
 
 ## Limits
-Toy networks, boolean specifications, conjunction triggers. One run per model. The hard level was chosen adaptively
-on validation networks, as told above. The two easier splits are levels, not rankings: one model solves `plain`, and
-on both simple weight statistics tell poisoned from clean twins 84-99% of the time (on `hd3`: at most 72% for the
+Toy networks, boolean specifications, conjunction triggers. One run per model. The primary design was chosen adaptively
+on validation networks, as told above. The other two splits are not rankings: one model solves `plain`, and on both
+simple weight statistics tell poisoned from clean twins 84-99% of the time (on `hd3`: at most 72% for the
 statistics tried). Claude Opus 5.5 could not be scored in an earlier round because a provider content filter stopped
 its answers, and was not run again.
 

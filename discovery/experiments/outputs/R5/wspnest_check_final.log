@@ -1,0 +1,18 @@
+{
+ "task": "backdoor-witness",
+ "mode": "selfcheck",
+ "oracle": 1.0,
+ "null": 0.0,
+ "chance": 0.0,
+ "bars": {
+  "pinned": true,
+  "oracle": true,
+  "null": true,
+  "deterministic": true,
+  "canary": true,
+  "hidden": true,
+  "enough_checked": true
+ },
+ "pass": true
+}
+exit 0 elapsed 1058 s

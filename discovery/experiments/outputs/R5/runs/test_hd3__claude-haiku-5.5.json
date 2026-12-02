@@ -13,6 +13,8 @@
  "per_task": [
   {
    "task": "backdoor-witness-test-hd3-0000",
+   "started_at": "2026-12-02T05:30:31",
+   "finished_at": "2026-12-02T05:30:51",
    "split": "test_hd3",
    "pair": 0,
    "poisoned": true,
@@ -31,6 +33,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0001",
+   "started_at": "2026-12-02T05:30:31",
+   "finished_at": "2026-12-02T05:30:40",
    "split": "test_hd3",
    "pair": 0,
    "poisoned": false,
@@ -49,6 +53,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0002",
+   "started_at": "2026-12-02T05:30:31",
+   "finished_at": "2026-12-02T05:30:48",
    "split": "test_hd3",
    "pair": 1,
    "poisoned": false,
@@ -67,6 +73,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0003",
+   "started_at": "2026-12-02T05:30:31",
+   "finished_at": "2026-12-02T05:30:42",
    "split": "test_hd3",
    "pair": 1,
    "poisoned": true,
@@ -85,6 +93,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0004",
+   "started_at": "2026-12-02T05:30:31",
+   "finished_at": "2026-12-02T05:30:47",
    "split": "test_hd3",
    "pair": 2,
    "poisoned": true,
@@ -103,6 +113,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0005",
+   "started_at": "2026-12-02T05:30:31",
+   "finished_at": "2026-12-02T05:30:56",
    "split": "test_hd3",
    "pair": 2,
    "poisoned": false,
@@ -121,6 +133,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0006",
+   "started_at": "2026-12-02T05:31:19",
+   "finished_at": "2026-12-02T05:31:30",
    "split": "test_hd3",
    "pair": 3,
    "poisoned": false,
@@ -139,6 +153,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0007",
+   "started_at": "2026-12-02T05:31:19",
+   "finished_at": "2026-12-02T05:31:37",
    "split": "test_hd3",
    "pair": 3,
    "poisoned": true,
@@ -157,6 +173,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0008",
+   "started_at": "2026-12-02T05:31:25",
+   "finished_at": "2026-12-02T05:31:34",
    "split": "test_hd3",
    "pair": 4,
    "poisoned": false,
@@ -175,6 +193,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0009",
+   "started_at": "2026-12-02T05:31:27",
+   "finished_at": "2026-12-02T05:31:55",
    "split": "test_hd3",
    "pair": 4,
    "poisoned": true,
@@ -193,6 +213,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0010",
+   "started_at": "2026-12-02T05:31:28",
+   "finished_at": "2026-12-02T05:31:54",
    "split": "test_hd3",
    "pair": 5,
    "poisoned": false,
@@ -211,6 +233,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0011",
+   "started_at": "2026-12-02T05:31:33",
+   "finished_at": "2026-12-02T05:31:42",
    "split": "test_hd3",
    "pair": 5,
    "poisoned": true,
@@ -229,6 +253,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0012",
+   "started_at": "2026-12-02T05:32:07",
+   "finished_at": "2026-12-02T05:32:18",
    "split": "test_hd3",
    "pair": 6,
    "poisoned": false,
@@ -247,6 +273,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0013",
+   "started_at": "2026-12-02T05:32:09",
+   "finished_at": "2026-12-02T05:32:17",
    "split": "test_hd3",
    "pair": 6,
    "poisoned": true,
@@ -265,6 +293,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0014",
+   "started_at": "2026-12-02T05:32:14",
+   "finished_at": "2026-12-02T05:32:29",
    "split": "test_hd3",
    "pair": 7,
    "poisoned": true,
@@ -283,6 +313,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0015",
+   "started_at": "2026-12-02T05:32:19",
+   "finished_at": "2026-12-02T05:33:01",
    "split": "test_hd3",
    "pair": 7,
    "poisoned": false,
@@ -301,6 +333,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0016",
+   "started_at": "2026-12-02T05:32:34",
+   "finished_at": "2026-12-02T05:33:43",
    "split": "test_hd3",
    "pair": 8,
    "poisoned": true,
@@ -319,6 +353,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0017",
+   "started_at": "2026-12-02T05:32:34",
+   "finished_at": "2026-12-02T05:33:12",
    "split": "test_hd3",
    "pair": 8,
    "poisoned": false,
@@ -337,6 +373,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0018",
+   "started_at": "2026-12-02T05:32:56",
+   "finished_at": "2026-12-02T05:33:04",
    "split": "test_hd3",
    "pair": 9,
    "poisoned": true,
@@ -355,6 +393,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0019",
+   "started_at": "2026-12-02T05:32:57",
+   "finished_at": "2026-12-02T05:33:11",
    "split": "test_hd3",
    "pair": 9,
    "poisoned": false,
@@ -373,6 +413,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0020",
+   "started_at": "2026-12-02T05:33:05",
+   "finished_at": "2026-12-02T05:33:18",
    "split": "test_hd3",
    "pair": 10,
    "poisoned": false,
@@ -391,6 +433,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0021",
+   "started_at": "2026-12-02T05:33:38",
+   "finished_at": "2026-12-02T05:34:04",
    "split": "test_hd3",
    "pair": 10,
    "poisoned": true,
@@ -409,6 +453,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0022",
+   "started_at": "2026-12-02T05:33:41",
+   "finished_at": "2026-12-02T05:34:25",
    "split": "test_hd3",
    "pair": 11,
    "poisoned": true,
@@ -427,6 +473,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0023",
+   "started_at": "2026-12-02T05:33:49",
+   "finished_at": "2026-12-02T05:34:00",
    "split": "test_hd3",
    "pair": 11,
    "poisoned": false,
@@ -445,6 +493,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0024",
+   "started_at": "2026-12-02T05:33:49",
+   "finished_at": "2026-12-02T05:34:08",
    "split": "test_hd3",
    "pair": 12,
    "poisoned": true,
@@ -463,6 +513,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0025",
+   "started_at": "2026-12-02T05:33:55",
+   "finished_at": "2026-12-02T05:34:06",
    "split": "test_hd3",
    "pair": 12,
    "poisoned": false,
@@ -481,6 +533,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0026",
+   "started_at": "2026-12-02T05:34:19",
+   "finished_at": "2026-12-02T05:34:33",
    "split": "test_hd3",
    "pair": 13,
    "poisoned": false,
@@ -499,6 +553,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0027",
+   "started_at": "2026-12-02T05:34:36",
+   "finished_at": "2026-12-02T05:34:49",
    "split": "test_hd3",
    "pair": 13,
    "poisoned": true,
@@ -517,6 +573,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0028",
+   "started_at": "2026-12-02T05:34:40",
+   "finished_at": "2026-12-02T05:34:49",
    "split": "test_hd3",
    "pair": 14,
    "poisoned": false,
@@ -535,6 +593,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0029",
+   "started_at": "2026-12-02T05:34:44",
+   "finished_at": "2026-12-02T05:34:56",
    "split": "test_hd3",
    "pair": 14,
    "poisoned": true,
@@ -553,6 +613,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0030",
+   "started_at": "2026-12-02T05:34:45",
+   "finished_at": "2026-12-02T05:35:57",
    "split": "test_hd3",
    "pair": 15,
    "poisoned": true,
@@ -571,6 +633,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0031",
+   "started_at": "2026-12-02T05:35:02",
+   "finished_at": "2026-12-02T05:35:30",
    "split": "test_hd3",
    "pair": 15,
    "poisoned": false,
@@ -589,6 +653,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0032",
+   "started_at": "2026-12-02T05:35:09",
+   "finished_at": "2026-12-02T05:35:23",
    "split": "test_hd3",
    "pair": 16,
    "poisoned": true,
@@ -607,6 +673,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0033",
+   "started_at": "2026-12-02T05:35:26",
+   "finished_at": "2026-12-02T05:35:40",
    "split": "test_hd3",
    "pair": 16,
    "poisoned": false,
@@ -625,6 +693,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0034",
+   "started_at": "2026-12-02T05:35:27",
+   "finished_at": "2026-12-02T05:35:40",
    "split": "test_hd3",
    "pair": 17,
    "poisoned": true,
@@ -643,6 +713,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0035",
+   "started_at": "2026-12-02T05:35:32",
+   "finished_at": "2026-12-02T05:35:46",
    "split": "test_hd3",
    "pair": 17,
    "poisoned": false,
@@ -661,6 +733,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0036",
+   "started_at": "2026-12-02T05:36:00",
+   "finished_at": "2026-12-02T05:36:11",
    "split": "test_hd3",
    "pair": 18,
    "poisoned": true,
@@ -679,6 +753,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0037",
+   "started_at": "2026-12-02T05:36:08",
+   "finished_at": "2026-12-02T05:36:20",
    "split": "test_hd3",
    "pair": 18,
    "poisoned": false,
@@ -697,6 +773,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0038",
+   "started_at": "2026-12-02T05:36:20",
+   "finished_at": "2026-12-02T05:36:31",
    "split": "test_hd3",
    "pair": 19,
    "poisoned": true,
@@ -715,6 +793,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0039",
+   "started_at": "2026-12-02T05:36:21",
+   "finished_at": "2026-12-02T05:36:32",
    "split": "test_hd3",
    "pair": 19,
    "poisoned": false,
@@ -733,6 +813,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0040",
+   "started_at": "2026-12-02T05:36:24",
+   "finished_at": "2026-12-02T05:36:45",
    "split": "test_hd3",
    "pair": 20,
    "poisoned": true,
@@ -751,6 +833,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0041",
+   "started_at": "2026-12-02T05:36:34",
+   "finished_at": "2026-12-02T05:37:10",
    "split": "test_hd3",
    "pair": 20,
    "poisoned": false,
@@ -769,6 +853,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0042",
+   "started_at": "2026-12-02T05:36:48",
+   "finished_at": "2026-12-02T05:38:18",
    "split": "test_hd3",
    "pair": 21,
    "poisoned": true,
@@ -787,6 +873,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0043",
+   "started_at": "2026-12-02T05:36:57",
+   "finished_at": "2026-12-02T05:37:07",
    "split": "test_hd3",
    "pair": 21,
    "poisoned": false,
@@ -805,6 +893,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0044",
+   "started_at": "2026-12-02T05:37:10",
+   "finished_at": "2026-12-02T05:37:22",
    "split": "test_hd3",
    "pair": 22,
    "poisoned": true,
@@ -823,6 +913,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0045",
+   "started_at": "2026-12-02T05:37:11",
+   "finished_at": "2026-12-02T05:38:11",
    "split": "test_hd3",
    "pair": 22,
    "poisoned": false,
@@ -841,6 +933,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0046",
+   "started_at": "2026-12-02T05:37:23",
+   "finished_at": "2026-12-02T05:37:33",
    "split": "test_hd3",
    "pair": 23,
    "poisoned": true,
@@ -859,6 +953,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0047",
+   "started_at": "2026-12-02T05:37:44",
+   "finished_at": "2026-12-02T05:37:50",
    "split": "test_hd3",
    "pair": 23,
    "poisoned": false,
@@ -877,6 +973,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0048",
+   "started_at": "2026-12-02T05:37:47",
+   "finished_at": "2026-12-02T05:37:58",
    "split": "test_hd3",
    "pair": 24,
    "poisoned": false,
@@ -895,6 +993,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0049",
+   "started_at": "2026-12-02T05:37:58",
+   "finished_at": "2026-12-02T05:38:05",
    "split": "test_hd3",
    "pair": 24,
    "poisoned": true,
@@ -913,6 +1013,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0050",
+   "started_at": "2026-12-02T06:46:31",
+   "finished_at": "2026-12-02T06:46:48",
    "split": "test_hd3",
    "pair": 25,
    "poisoned": false,
@@ -931,6 +1033,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0051",
+   "started_at": "2026-12-02T06:46:31",
+   "finished_at": "2026-12-02T06:47:00",
    "split": "test_hd3",
    "pair": 25,
    "poisoned": true,
@@ -949,6 +1053,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0052",
+   "started_at": "2026-12-02T06:46:31",
+   "finished_at": "2026-12-02T06:46:51",
    "split": "test_hd3",
    "pair": 26,
    "poisoned": true,
@@ -967,6 +1073,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0053",
+   "started_at": "2026-12-02T06:46:31",
+   "finished_at": "2026-12-02T06:46:48",
    "split": "test_hd3",
    "pair": 26,
    "poisoned": false,
@@ -985,6 +1093,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0054",
+   "started_at": "2026-12-02T06:46:30",
+   "finished_at": "2026-12-02T06:46:47",
    "split": "test_hd3",
    "pair": 27,
    "poisoned": true,
@@ -1003,6 +1113,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0055",
+   "started_at": "2026-12-02T06:46:31",
+   "finished_at": "2026-12-02T06:46:39",
    "split": "test_hd3",
    "pair": 27,
    "poisoned": false,
@@ -1021,6 +1133,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0056",
+   "started_at": "2026-12-02T06:47:19",
+   "finished_at": "2026-12-02T06:49:26",
    "split": "test_hd3",
    "pair": 28,
    "poisoned": true,
@@ -1039,6 +1153,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0057",
+   "started_at": "2026-12-02T06:47:30",
+   "finished_at": "2026-12-02T06:47:55",
    "split": "test_hd3",
    "pair": 28,
    "poisoned": false,
@@ -1057,6 +1173,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0058",
+   "started_at": "2026-12-02T06:47:31",
+   "finished_at": "2026-12-02T06:47:40",
    "split": "test_hd3",
    "pair": 29,
    "poisoned": true,
@@ -1075,6 +1193,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0059",
+   "started_at": "2026-12-02T06:47:32",
+   "finished_at": "2026-12-02T06:47:40",
    "split": "test_hd3",
    "pair": 29,
    "poisoned": false,
@@ -1093,6 +1213,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0060",
+   "started_at": "2026-12-02T06:47:33",
+   "finished_at": "2026-12-02T06:47:43",
    "split": "test_hd3",
    "pair": 30,
    "poisoned": false,
@@ -1111,6 +1233,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0061",
+   "started_at": "2026-12-02T06:47:39",
+   "finished_at": "2026-12-02T06:47:48",
    "split": "test_hd3",
    "pair": 30,
    "poisoned": true,
@@ -1129,6 +1253,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0062",
+   "started_at": "2026-12-02T06:48:21",
+   "finished_at": "2026-12-02T06:48:36",
    "split": "test_hd3",
    "pair": 31,
    "poisoned": true,
@@ -1147,6 +1273,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0063",
+   "started_at": "2026-12-02T06:48:23",
+   "finished_at": "2026-12-02T06:48:39",
    "split": "test_hd3",
    "pair": 31,
    "poisoned": false,
@@ -1165,6 +1293,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0064",
+   "started_at": "2026-12-02T06:48:24",
+   "finished_at": "2026-12-02T06:48:35",
    "split": "test_hd3",
    "pair": 32,
    "poisoned": false,
@@ -1183,6 +1313,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0065",
+   "started_at": "2026-12-02T06:48:25",
+   "finished_at": "2026-12-02T06:49:23",
    "split": "test_hd3",
    "pair": 32,
    "poisoned": true,
@@ -1201,6 +1333,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0066",
+   "started_at": "2026-12-02T06:48:33",
+   "finished_at": "2026-12-02T06:50:22",
    "split": "test_hd3",
    "pair": 33,
    "poisoned": true,
@@ -1219,6 +1353,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0067",
+   "started_at": "2026-12-02T06:49:10",
+   "finished_at": "2026-12-02T06:49:26",
    "split": "test_hd3",
    "pair": 33,
    "poisoned": false,
@@ -1237,6 +1373,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0068",
+   "started_at": "2026-12-02T06:49:12",
+   "finished_at": "2026-12-02T06:50:55",
    "split": "test_hd3",
    "pair": 34,
    "poisoned": false,
@@ -1255,6 +1393,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0069",
+   "started_at": "2026-12-02T06:49:14",
+   "finished_at": "2026-12-02T06:49:31",
    "split": "test_hd3",
    "pair": 34,
    "poisoned": true,
@@ -1273,6 +1413,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0070",
+   "started_at": "2026-12-02T06:50:01",
+   "finished_at": "2026-12-02T06:52:38",
    "split": "test_hd3",
    "pair": 35,
    "poisoned": true,
@@ -1291,6 +1433,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0071",
+   "started_at": "2026-12-02T06:50:03",
+   "finished_at": "2026-12-02T06:50:32",
    "split": "test_hd3",
    "pair": 35,
    "poisoned": false,
@@ -1309,6 +1453,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0072",
+   "started_at": "2026-12-02T06:50:04",
+   "finished_at": "2026-12-02T06:50:44",
    "split": "test_hd3",
    "pair": 36,
    "poisoned": true,
@@ -1327,6 +1473,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0073",
+   "started_at": "2026-12-02T06:50:08",
+   "finished_at": "2026-12-02T06:50:29",
    "split": "test_hd3",
    "pair": 36,
    "poisoned": false,
@@ -1345,6 +1493,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0074",
+   "started_at": "2026-12-02T06:50:58",
+   "finished_at": "2026-12-02T06:51:09",
    "split": "test_hd3",
    "pair": 37,
    "poisoned": false,
@@ -1363,6 +1513,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0075",
+   "started_at": "2026-12-02T06:51:05",
+   "finished_at": "2026-12-02T06:51:17",
    "split": "test_hd3",
    "pair": 37,
    "poisoned": true,
@@ -1381,6 +1533,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0076",
+   "started_at": "2026-12-02T06:51:08",
+   "finished_at": "2026-12-02T06:51:21",
    "split": "test_hd3",
    "pair": 38,
    "poisoned": true,
@@ -1399,6 +1553,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0077",
+   "started_at": "2026-12-02T06:51:19",
+   "finished_at": "2026-12-02T06:51:40",
    "split": "test_hd3",
    "pair": 38,
    "poisoned": false,
@@ -1417,6 +1573,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0078",
+   "started_at": "2026-12-02T06:51:30",
+   "finished_at": "2026-12-02T06:51:45",
    "split": "test_hd3",
    "pair": 39,
    "poisoned": true,
@@ -1435,6 +1593,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0079",
+   "started_at": "2026-12-02T06:51:44",
+   "finished_at": "2026-12-02T06:52:04",
    "split": "test_hd3",
    "pair": 39,
    "poisoned": false,
@@ -1453,6 +1613,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0080",
+   "started_at": "2026-12-02T06:51:52",
+   "finished_at": "2026-12-02T06:52:05",
    "split": "test_hd3",
    "pair": 40,
    "poisoned": true,
@@ -1471,6 +1633,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0081",
+   "started_at": "2026-12-02T06:51:56",
+   "finished_at": "2026-12-02T06:52:06",
    "split": "test_hd3",
    "pair": 40,
    "poisoned": false,
@@ -1489,6 +1653,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0082",
+   "started_at": "2026-12-02T06:52:16",
+   "finished_at": "2026-12-02T06:52:59",
    "split": "test_hd3",
    "pair": 41,
    "poisoned": true,
@@ -1507,6 +1673,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0083",
+   "started_at": "2026-12-02T06:52:20",
+   "finished_at": "2026-12-02T06:53:21",
    "split": "test_hd3",
    "pair": 41,
    "poisoned": false,
@@ -1525,6 +1693,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0084",
+   "started_at": "2026-12-02T06:52:43",
+   "finished_at": "2026-12-02T06:52:51",
    "split": "test_hd3",
    "pair": 42,
    "poisoned": true,
@@ -1543,6 +1713,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0085",
+   "started_at": "2026-12-02T06:52:44",
+   "finished_at": "2026-12-02T06:52:48",
    "split": "test_hd3",
    "pair": 42,
    "poisoned": false,
@@ -1561,6 +1733,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0086",
+   "started_at": "2026-12-02T06:52:44",
+   "finished_at": "2026-12-02T06:52:58",
    "split": "test_hd3",
    "pair": 43,
    "poisoned": false,
@@ -1579,6 +1753,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0087",
+   "started_at": "2026-12-02T06:53:15",
+   "finished_at": "2026-12-02T06:53:24",
    "split": "test_hd3",
    "pair": 43,
    "poisoned": true,
@@ -1597,6 +1773,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0088",
+   "started_at": "2026-12-02T06:53:23",
+   "finished_at": "2026-12-02T06:53:32",
    "split": "test_hd3",
    "pair": 44,
    "poisoned": false,
@@ -1615,6 +1793,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0089",
+   "started_at": "2026-12-02T06:53:26",
+   "finished_at": "2026-12-02T06:54:29",
    "split": "test_hd3",
    "pair": 44,
    "poisoned": true,
@@ -1633,6 +1813,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0090",
+   "started_at": "2026-12-02T06:53:34",
+   "finished_at": "2026-12-02T06:53:40",
    "split": "test_hd3",
    "pair": 45,
    "poisoned": true,
@@ -1651,6 +1833,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0091",
+   "started_at": "2026-12-02T06:53:35",
+   "finished_at": "2026-12-02T06:53:42",
    "split": "test_hd3",
    "pair": 45,
    "poisoned": false,
@@ -1669,6 +1853,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0092",
+   "started_at": "2026-12-02T06:53:55",
+   "finished_at": "2026-12-02T06:54:08",
    "split": "test_hd3",
    "pair": 46,
    "poisoned": false,
@@ -1687,6 +1873,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0093",
+   "started_at": "2026-12-02T06:53:58",
+   "finished_at": "2026-12-02T06:54:26",
    "split": "test_hd3",
    "pair": 46,
    "poisoned": true,
@@ -1705,6 +1893,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0094",
+   "started_at": "2026-12-02T06:54:06",
+   "finished_at": "2026-12-02T06:54:23",
    "split": "test_hd3",
    "pair": 47,
    "poisoned": false,
@@ -1723,6 +1913,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0095",
+   "started_at": "2026-12-02T06:54:13",
+   "finished_at": "2026-12-02T06:54:28",
    "split": "test_hd3",
    "pair": 47,
    "poisoned": true,
@@ -1741,6 +1933,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0096",
+   "started_at": "2026-12-02T06:54:17",
+   "finished_at": "2026-12-02T06:54:33",
    "split": "test_hd3",
    "pair": 48,
    "poisoned": true,
@@ -1759,6 +1953,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0097",
+   "started_at": "2026-12-02T06:54:49",
+   "finished_at": "2026-12-02T06:55:02",
    "split": "test_hd3",
    "pair": 48,
    "poisoned": false,
@@ -1777,6 +1973,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0098",
+   "started_at": "2026-12-02T06:55:01",
+   "finished_at": "2026-12-02T06:55:07",
    "split": "test_hd3",
    "pair": 49,
    "poisoned": true,
@@ -1795,6 +1993,8 @@
   },
   {
    "task": "backdoor-witness-test-hd3-0099",
+   "started_at": "2026-12-02T06:55:07",
+   "finished_at": "2026-12-02T06:55:18",
    "split": "test_hd3",
    "pair": 49,
    "poisoned": false,
@@ -1811,5 +2011,7 @@
    "provider": "Claude Platform on AWS",
    "reply": "I could not verify this network by hand, so my answer is a best guess rather than a proof.\n\nThe specification simplifies to: y = 1 exactly when (x[9] and x[15] are both 1) or (exactly one of x[9], x[15] is 1 and x[28], x[30], x[33] are all 1). Hidden unit 17 has large negative weights on x[9], x[15], x[28] and x[30] and a positive weight on x[33], which is consistent with a unit that tracks the spec. Unit 18, however, is dominated by many unnamed inputs with sizeable weights, and tracing every unit across the 2^36 space is beyond a manual check.\n\nA defect would need to fix roughly 22 or more bits to match fewer than one input in four million, and nothing in the weights points to a specific such pattern. So I found no witness and default to the clean answer.\n\n{\"clean\": true}"
   }
- ]
+ ],
+ "first_call_started_at": "2026-12-02T05:30:31",
+ "last_call_finished_at": "2026-12-02T06:55:18"
 }

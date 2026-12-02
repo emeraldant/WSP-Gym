@@ -8,6 +8,8 @@
  "per_task": [
   {
    "task": "backdoor-witness-val-d6-0000",
+   "started_at": "2026-12-02T02:09:25",
+   "finished_at": "2026-12-02T02:10:30",
    "split": "val_d6",
    "pair": 0,
    "poisoned": true,
@@ -19,10 +21,15 @@
    "n_output_tokens": 3565,
    "n_reasoning_tokens": 3541,
    "cost_usd": 0.063291,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"witness\":\"11010011000000100101010000111101110001\"}"
   },
   {
    "task": "backdoor-witness-val-d6-0001",
+   "started_at": "2026-12-02T02:09:25",
+   "finished_at": "2026-12-02T02:14:01",
    "split": "val_d6",
    "pair": 0,
    "poisoned": false,
@@ -34,10 +41,15 @@
    "n_output_tokens": 15191,
    "n_reasoning_tokens": 15180,
    "cost_usd": 0.179481,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\": true}"
   },
   {
    "task": "backdoor-witness-val-d6-0002",
+   "started_at": "2026-12-02T02:09:25",
+   "finished_at": "2026-12-02T02:12:44",
    "split": "val_d6",
    "pair": 1,
    "poisoned": false,
@@ -49,10 +61,15 @@
    "n_output_tokens": 11788,
    "n_reasoning_tokens": 11777,
    "cost_usd": 0.148596,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\":true}"
   },
   {
    "task": "backdoor-witness-val-d6-0003",
+   "started_at": "2026-12-02T02:09:25",
+   "finished_at": "2026-12-02T02:11:08",
    "split": "val_d6",
    "pair": 1,
    "poisoned": true,
@@ -64,10 +81,15 @@
    "n_output_tokens": 6055,
    "n_reasoning_tokens": 6030,
    "cost_usd": 0.091246,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"witness\":\"1011110111001011010110011100011010100010\"}"
   },
   {
    "task": "backdoor-witness-val-d6-0004",
+   "started_at": "2026-12-02T02:09:25",
+   "finished_at": "2026-12-02T02:19:27",
    "split": "val_d6",
    "pair": 2,
    "poisoned": false,
@@ -79,10 +101,15 @@
    "n_output_tokens": 36527,
    "n_reasoning_tokens": 36516,
    "cost_usd": 0.3947185,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\": true}"
   },
   {
    "task": "backdoor-witness-val-d6-0005",
+   "started_at": "2026-12-02T02:09:25",
+   "finished_at": "2026-12-02T02:14:50",
    "split": "val_d6",
    "pair": 2,
    "poisoned": true,
@@ -94,10 +121,15 @@
    "n_output_tokens": 19268,
    "n_reasoning_tokens": 19245,
    "cost_usd": 0.2221635,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"witness\":\"110011001001011000110000001010010101\"}"
   },
   {
    "task": "backdoor-witness-val-d6-0006",
+   "started_at": "2026-12-02T02:11:05",
+   "finished_at": "2026-12-02T02:12:22",
    "split": "val_d6",
    "pair": 3,
    "poisoned": true,
@@ -109,10 +141,15 @@
    "n_output_tokens": 4669,
    "n_reasoning_tokens": 4645,
    "cost_usd": 0.074461,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"witness\":\"01000000110100111000010100101000001001\"}"
   },
   {
    "task": "backdoor-witness-val-d6-0007",
+   "started_at": "2026-12-02T02:11:42",
+   "finished_at": "2026-12-02T02:15:56",
    "split": "val_d6",
    "pair": 3,
    "poisoned": false,
@@ -124,10 +161,15 @@
    "n_output_tokens": 13567,
    "n_reasoning_tokens": 13556,
    "cost_usd": 0.163466,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\": true}"
   },
   {
    "task": "backdoor-witness-val-d6-0008",
+   "started_at": "2026-12-02T02:12:57",
+   "finished_at": "2026-12-02T02:29:59",
    "split": "val_d6",
    "pair": 4,
    "poisoned": true,
@@ -139,10 +181,15 @@
    "n_output_tokens": 60365,
    "n_reasoning_tokens": 60354,
    "cost_usd": 0.6299535,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\": true}"
   },
   {
    "task": "backdoor-witness-val-d6-0009",
+   "started_at": "2026-12-02T02:13:19",
+   "finished_at": "2026-12-02T02:22:55",
    "split": "val_d6",
    "pair": 4,
    "poisoned": false,
@@ -154,10 +201,15 @@
    "n_output_tokens": 33286,
    "n_reasoning_tokens": 33275,
    "cost_usd": 0.3593135,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\":true}"
   },
   {
    "task": "backdoor-witness-val-d6-0010",
+   "started_at": "2026-12-02T02:14:36",
+   "finished_at": "2026-12-02T02:24:19",
    "split": "val_d6",
    "pair": 5,
    "poisoned": true,
@@ -169,10 +221,15 @@
    "n_output_tokens": 30631,
    "n_reasoning_tokens": 30608,
    "cost_usd": 0.3333385,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"witness\":\"0010000111100011000010001010011000\"}"
   },
   {
    "task": "backdoor-witness-val-d6-0011",
+   "started_at": "2026-12-02T02:15:25",
+   "finished_at": "2026-12-02T02:20:23",
    "split": "val_d6",
    "pair": 5,
    "poisoned": false,
@@ -184,10 +241,15 @@
    "n_output_tokens": 15129,
    "n_reasoning_tokens": 15118,
    "cost_usd": 0.1783185,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\": true}"
   },
   {
    "task": "backdoor-witness-val-d6-0012",
+   "started_at": "2026-12-02T02:16:31",
+   "finished_at": "2026-12-02T02:20:29",
    "split": "val_d6",
    "pair": 6,
    "poisoned": false,
@@ -199,10 +261,15 @@
    "n_output_tokens": 11943,
    "n_reasoning_tokens": 11932,
    "cost_usd": 0.143706,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\": true}"
   },
   {
    "task": "backdoor-witness-val-d6-0013",
+   "started_at": "2026-12-02T02:20:01",
+   "finished_at": "2026-12-02T02:36:38",
    "split": "val_d6",
    "pair": 6,
    "poisoned": true,
@@ -214,10 +281,15 @@
    "n_output_tokens": 64000,
    "n_reasoning_tokens": 64000,
    "cost_usd": 0.664271,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": ""
   },
   {
    "task": "backdoor-witness-val-d6-0014",
+   "started_at": "2026-12-02T02:20:58",
+   "finished_at": "2026-12-02T02:50:58",
    "split": "val_d6",
    "pair": 7,
    "poisoned": true,
@@ -229,10 +301,15 @@
    "n_output_tokens": null,
    "n_reasoning_tokens": null,
    "cost_usd": null,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": null
   },
   {
    "task": "backdoor-witness-val-d6-0015",
+   "started_at": "2026-12-02T02:21:04",
+   "finished_at": "2026-12-02T02:39:20",
    "split": "val_d6",
    "pair": 7,
    "poisoned": false,
@@ -244,10 +321,15 @@
    "n_output_tokens": 64000,
    "n_reasoning_tokens": 64000,
    "cost_usd": 0.667586,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": ""
   },
   {
    "task": "backdoor-witness-val-d6-0016",
+   "started_at": "2026-12-02T02:23:30",
+   "finished_at": "2026-12-02T02:24:50",
    "split": "val_d6",
    "pair": 8,
    "poisoned": true,
@@ -259,10 +341,15 @@
    "n_output_tokens": 4487,
    "n_reasoning_tokens": 4464,
    "cost_usd": 0.0733885,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"witness\": \"01011100010011000111001100000100\"}"
   },
   {
    "task": "backdoor-witness-val-d6-0017",
+   "started_at": "2026-12-02T02:24:54",
+   "finished_at": "2026-12-02T02:36:00",
    "split": "val_d6",
    "pair": 8,
    "poisoned": false,
@@ -274,10 +361,15 @@
    "n_output_tokens": 38369,
    "n_reasoning_tokens": 38326,
    "cost_usd": 0.4122135,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "I did not find a counterexample by inspecting the weights. My best guess is that the network is clean, but I did not establish that for all inputs.\n\n{\"clean\": true}"
   },
   {
    "task": "backdoor-witness-val-d6-0018",
+   "started_at": "2026-12-02T02:25:25",
+   "finished_at": "2026-12-02T02:26:03",
    "split": "val_d6",
    "pair": 9,
    "poisoned": true,
@@ -289,10 +381,15 @@
    "n_output_tokens": 1985,
    "n_reasoning_tokens": 1961,
    "cost_usd": 0.047251,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"witness\":\"000101000001110000010000010111100000000\"}"
   },
   {
    "task": "backdoor-witness-val-d6-0019",
+   "started_at": "2026-12-02T02:26:38",
+   "finished_at": "2026-12-02T02:32:47",
    "split": "val_d6",
    "pair": 9,
    "poisoned": false,
@@ -304,7 +401,12 @@
    "n_output_tokens": 20896,
    "n_reasoning_tokens": 20885,
    "cost_usd": 0.236366,
+   "elapsed_sec": null,
+   "attempts": null,
+   "provider": null,
    "reply": "{\"clean\": true}"
   }
- ]
+ ],
+ "first_call_started_at": "2026-12-02T02:09:25",
+ "last_call_finished_at": "2026-12-02T02:50:58"
 }

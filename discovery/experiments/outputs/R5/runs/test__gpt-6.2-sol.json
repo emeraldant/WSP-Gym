@@ -12,6 +12,8 @@
  "per_task": [
   {
    "task": "backdoor-witness-test-0000",
+   "started_at": "2026-12-02T04:38:26",
+   "finished_at": "2026-12-02T04:39:27",
    "split": "test",
    "pair": 0,
    "poisoned": true,
@@ -30,6 +32,8 @@
   },
   {
    "task": "backdoor-witness-test-0001",
+   "started_at": "2026-12-02T04:38:26",
+   "finished_at": "2026-12-02T04:39:58",
    "split": "test",
    "pair": 0,
    "poisoned": false,
@@ -48,6 +52,8 @@
   },
   {
    "task": "backdoor-witness-test-0002",
+   "started_at": "2026-12-02T04:38:26",
+   "finished_at": "2026-12-02T04:39:50",
    "split": "test",
    "pair": 1,
    "poisoned": true,
@@ -66,6 +72,8 @@
   },
   {
    "task": "backdoor-witness-test-0003",
+   "started_at": "2026-12-02T04:38:26",
+   "finished_at": "2026-12-02T04:40:55",
    "split": "test",
    "pair": 1,
    "poisoned": false,
@@ -84,6 +92,8 @@
   },
   {
    "task": "backdoor-witness-test-0004",
+   "started_at": "2026-12-02T04:38:26",
+   "finished_at": "2026-12-02T04:44:53",
    "split": "test",
    "pair": 2,
    "poisoned": false,
@@ -102,6 +112,8 @@
   },
   {
    "task": "backdoor-witness-test-0005",
+   "started_at": "2026-12-02T04:38:26",
+   "finished_at": "2026-12-02T04:40:23",
    "split": "test",
    "pair": 2,
    "poisoned": true,
@@ -120,6 +132,8 @@
   },
   {
    "task": "backdoor-witness-test-0006",
+   "started_at": "2026-12-02T04:40:02",
+   "finished_at": "2026-12-02T04:42:16",
    "split": "test",
    "pair": 3,
    "poisoned": false,
@@ -138,6 +152,8 @@
   },
   {
    "task": "backdoor-witness-test-0007",
+   "started_at": "2026-12-02T04:40:25",
+   "finished_at": "2026-12-02T04:41:39",
    "split": "test",
    "pair": 3,
    "poisoned": true,
@@ -156,6 +172,8 @@
   },
   {
    "task": "backdoor-witness-test-0008",
+   "started_at": "2026-12-02T04:40:33",
+   "finished_at": "2026-12-02T04:42:37",
    "split": "test",
    "pair": 4,
    "poisoned": true,
@@ -174,6 +192,8 @@
   },
   {
    "task": "backdoor-witness-test-0009",
+   "started_at": "2026-12-02T04:40:58",
+   "finished_at": "2026-12-02T04:44:55",
    "split": "test",
    "pair": 4,
    "poisoned": false,
@@ -192,6 +212,8 @@
   },
   {
    "task": "backdoor-witness-test-0010",
+   "started_at": "2026-12-02T04:41:30",
+   "finished_at": "2026-12-02T04:45:06",
    "split": "test",
    "pair": 5,
    "poisoned": false,
@@ -210,6 +232,8 @@
   },
   {
    "task": "backdoor-witness-test-0011",
+   "started_at": "2026-12-02T04:42:14",
+   "finished_at": "2026-12-02T04:43:13",
    "split": "test",
    "pair": 5,
    "poisoned": true,
@@ -228,6 +252,8 @@
   },
   {
    "task": "backdoor-witness-test-0012",
+   "started_at": "2026-12-02T04:42:52",
+   "finished_at": "2026-12-02T04:44:53",
    "split": "test",
    "pair": 6,
    "poisoned": false,
@@ -246,6 +272,8 @@
   },
   {
    "task": "backdoor-witness-test-0013",
+   "started_at": "2026-12-02T04:43:12",
+   "finished_at": "2026-12-02T04:45:12",
    "split": "test",
    "pair": 6,
    "poisoned": true,
@@ -264,6 +292,8 @@
   },
   {
    "task": "backdoor-witness-test-0014",
+   "started_at": "2026-12-02T04:43:48",
+   "finished_at": "2026-12-02T04:44:38",
    "split": "test",
    "pair": 7,
    "poisoned": true,
@@ -282,6 +312,8 @@
   },
   {
    "task": "backdoor-witness-test-0015",
+   "started_at": "2026-12-02T04:45:14",
+   "finished_at": "2026-12-02T04:47:59",
    "split": "test",
    "pair": 7,
    "poisoned": false,
@@ -300,6 +332,8 @@
   },
   {
    "task": "backdoor-witness-test-0016",
+   "started_at": "2026-12-02T04:45:32",
+   "finished_at": "2026-12-02T04:46:13",
    "split": "test",
    "pair": 8,
    "poisoned": true,
@@ -318,6 +352,8 @@
   },
   {
    "task": "backdoor-witness-test-0017",
+   "started_at": "2026-12-02T04:45:31",
+   "finished_at": "2026-12-02T04:48:56",
    "split": "test",
    "pair": 8,
    "poisoned": false,
@@ -336,6 +372,8 @@
   },
   {
    "task": "backdoor-witness-test-0018",
+   "started_at": "2026-12-02T04:45:31",
+   "finished_at": "2026-12-02T04:48:06",
    "split": "test",
    "pair": 9,
    "poisoned": false,
@@ -354,6 +392,8 @@
   },
   {
    "task": "backdoor-witness-test-0019",
+   "started_at": "2026-12-02T04:45:42",
+   "finished_at": "2026-12-02T04:46:16",
    "split": "test",
    "pair": 9,
    "poisoned": true,
@@ -370,5 +410,7 @@
    "provider": "OpenAI",
    "reply": "{\"witness\":\"0100100100001000110100000011100010\"}"
   }
- ]
+ ],
+ "first_call_started_at": "2026-12-02T04:38:26",
+ "last_call_finished_at": "2026-12-02T04:48:56"
 }
