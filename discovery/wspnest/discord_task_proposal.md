@@ -1,9 +1,10 @@
 Message for the WSPNest Discord, #task-proposals (paste as is; Discord renders the markdown). Replace <PR link> once
-the pull request is open on WSPNest/wspnest.
+the pull request is open on WSPNest/wspnest. It is written for a draft pull request; if you open a normal one, delete
+the word "draft" and the sentence that begins "It's a draft".
 
 **Task proposal: backdoor-witness (find a backdoor's trigger from a small network's weights)**
 
-Hi everyone! This is the CPU-only version of the "implant audit" idea I posted in #ideation-and-brainstorming, now opened as a PR on the new repo: <PR link>
+Hi everyone! This is the CPU-only version of the "implant audit" idea I posted in #ideation-and-brainstorming, now opened as a draft PR on the new repo: <PR link>
 
 The agent gets the weights of a small ReLU network (about 800 to 2,100 weights) as text, plus one line saying what the network should compute. Half the networks carry a rare backdoor (wrong on fewer than 1 in 4 million inputs); the other half are matched clean twins. The agent answers with an input that makes the network break its spec, or says it is clean. One model call, no tools.
 
@@ -15,6 +16,6 @@ Results on the hard split (100 networks): random witness 0.00, always "clean" 0.
 
 One thing that may be useful for other tasks: when my verifier ran in the agent's container, an "agent" that planted a `sitecustomize.py` writing the reward scored 1.0 without answering. Moving the verifier to a separate container, as @irvingcui's tasks do, fixed it. Harbor 0.27 has a lint rule for this (`harbor lint`, rule `shared-verifier`).
 
-Two questions for the maintainers:
+It's a draft because I'd like a maintainer's view on two things before asking for review:
 1. Headroom. With code the task is solved: an exact solver gets 1.0 and a simple search 0.91, and both are on the card. So read strictly the 0.9 bar is not met. Without code, the best model is at 0.85 and no heuristic beats always answering "clean". Is that acceptable for a task defined as one call with no tools?
-2. @Atharva Naik you mentioned standardising the agent. Is a task-specific single-call agent acceptable, or should the task fit the common agent some other way?
+2. The agent. @Atharva Naik you mentioned standardising it. This task uses the same regime as the `direct` variant of the WSP-Gym adapter (one model call, no tool calls). Is a single-call agent acceptable for that? I can move mine into `wspnest/agents/` so both tasks share it.

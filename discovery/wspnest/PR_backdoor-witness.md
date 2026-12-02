@@ -16,9 +16,10 @@ Two designs, each with a frozen val and test split: `plain` (100 + 200 networks)
 split), where both twins also carry three patterns that move the output without ever changing the answer. So finding
 a suspicious pattern is not enough; the reader has to decide which one actually flips the answer.
 
-The task has one variant: weights in the prompt, **one model call, no tools**. `lib/single_call_agent.py` is a Harbor
-agent that runs it that way, so "do not write or run code" holds by construction. **With code the task is solved**
-(see the table), which is why there is no "code allowed" variant.
+The task has one variant: weights in the prompt, **one model call, no tools**. This is the `direct` regime of the
+suite's own `tasks/wsp-gym` adapter. `lib/single_call_agent.py` is a Harbor agent that runs it that way, so "do not
+write or run code" holds by construction. That adapter also has an `agent` variant, where code is allowed; this task
+does not, because **with code the task is solved** (see the table).
 
 ## Inspiration
 The task is original and builds on my own WSP-Gym. It stands on: the TrojAI programme (deciding from weights whether
@@ -100,6 +101,8 @@ final task (`lib/check_harbor.py --replay data/harbor_pilots.json`) and got the 
   need scipy, which is not in `requirements.txt`).
 - The static checks proposed in #5 (`ci_checks/run_static_checks.py`, including `--harbor-dir` on generated tasks):
   all five pass.
+- #10 and #11 change the harness. Merged locally with both, `validate`, this task's tests and the local check
+  still pass.
 - Test and train versions: frozen test files pinned by git blob hash; `generate_train` draws from a disjoint seed
   range, checked by a test, with no canary and no certificate (training items are marked `certified: false`).
 
@@ -117,8 +120,11 @@ which the separate verifier needs; and the best model is above the 30-70% the co
 2. **The agent.** The task is only meaningful with one model call and no tools. An agent with a shell can run a
    search or a solver in the container, and the trial workflow proposed in #8 defaults to such an agent (its
    red-team prompt would rightly report forward passes as an exploit). Is a task-specific single-call agent
-   acceptable, or should the task fit the common agent some other way? One option I have not taken: give the agent
-   an image without Python, now that the verifier has its own.
+   acceptable, or should the task fit the common agent some other way? `tasks/wsp-gym` has the same need: its
+   `direct` variant is only comparable "when run with an agent that makes a single model call and no tool calls",
+   and the harness ships no such agent. If it helps, I can turn `single_call_agent.py` into a suite-level agent
+   under `wspnest/agents/`, next to `logprob.py`, so both tasks use the same one. One option I have not taken: give
+   the agent an image without Python, now that the verifier has its own.
 3. **The mean score is half free.** If you would rather have the pair score as the headline, that needs a per-pair
    task instead of a per-network task; I can make that change.
 4. **The hidden-answer scan and fixed answer formats.** `_scan` looks for the reference answer's text in the
