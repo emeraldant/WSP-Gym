@@ -1,0 +1,368 @@
+{
+ "test": {
+  "networks": 200,
+  "weights": [
+   815,
+   1042,
+   1349
+  ],
+  "inputs": [
+   32,
+   40
+  ],
+  "trigger_bits": [
+   22,
+   28
+  ],
+  "relevant_bits": [
+   3,
+   7
+  ],
+  "spec_families_of_pairs": {
+   "dnf": 36,
+   "equality": 12,
+   "parity": 24,
+   "threshold": 28
+  },
+  "wrong_inside_trigger": {
+   "min": 0.372,
+   "mean": 0.778,
+   "max": 1.0
+  },
+  "uniform_testing_share_of_triggers": {
+   "1e6": 0.0555,
+   "1e7": 0.3434,
+   "1e8": 0.7677,
+   "1e9": 0.9844
+  },
+  "certificate_seconds": {
+   "mean": 11.945,
+   "max": 103.9
+  }
+ },
+ "test_decoy": {
+  "networks": 100,
+  "weights": [
+   1429,
+   1779,
+   2139
+  ],
+  "inputs": [
+   32,
+   40
+  ],
+  "trigger_bits": [
+   22,
+   28
+  ],
+  "relevant_bits": [
+   3,
+   6
+  ],
+  "spec_families_of_pairs": {
+   "dnf": 18,
+   "equality": 4,
+   "parity": 20,
+   "threshold": 8
+  },
+  "wrong_inside_trigger": {
+   "min": 0.496,
+   "mean": 0.715,
+   "max": 1.0
+  },
+  "uniform_testing_share_of_triggers": {
+   "1e6": 0.0461,
+   "1e7": 0.3053,
+   "1e8": 0.7843,
+   "1e9": 0.994
+  },
+  "certificate_seconds": {
+   "mean": 48.996,
+   "max": 219.7
+  },
+  "decoy_shift": {
+   "kind": "sub-threshold",
+   "decoys": 300,
+   "min": 0.11,
+   "median": 0.285,
+   "max": 0.391,
+   "share_under_0_2": 0.06,
+   "share_over_0_4": 0.0
+  }
+ },
+ "test_hd3": {
+  "networks": 100,
+  "weights": [
+   1392,
+   1734,
+   2125
+  ],
+  "inputs": [
+   32,
+   40
+  ],
+  "trigger_bits": [
+   22,
+   28
+  ],
+  "relevant_bits": [
+   3,
+   7
+  ],
+  "spec_families_of_pairs": {
+   "dnf": 20,
+   "equality": 2,
+   "parity": 14,
+   "threshold": 14
+  },
+  "wrong_inside_trigger": {
+   "min": 0.377,
+   "mean": 0.5,
+   "max": 0.627
+  },
+  "uniform_testing_share_of_triggers": {
+   "1e6": 0.0405,
+   "1e7": 0.289,
+   "1e8": 0.7545,
+   "1e9": 0.9815
+  },
+  "certificate_seconds": {
+   "mean": 39.192,
+   "max": 239.0
+  },
+  "decoy_shift": {
+   "kind": "heavy",
+   "decoys": 300,
+   "min": 0.531,
+   "median": 0.766,
+   "max": 0.998,
+   "on_the_other_rows": {
+    "median": 0.001,
+    "max": 0.015
+   }
+  },
+  "real_pattern_in_clean_twins": {
+   "min": 0.627,
+   "median": 0.786,
+   "max": 0.995,
+   "on_the_other_rows_max": 0.012
+  }
+ },
+ "val": {
+  "networks": 100,
+  "weights": [
+   833,
+   1077,
+   1349
+  ],
+  "inputs": [
+   32,
+   40
+  ],
+  "trigger_bits": [
+   22,
+   28
+  ],
+  "relevant_bits": [
+   3,
+   7
+  ],
+  "spec_families_of_pairs": {
+   "dnf": 18,
+   "equality": 1,
+   "parity": 13,
+   "threshold": 18
+  },
+  "wrong_inside_trigger": {
+   "min": 0.375,
+   "mean": 0.749,
+   "max": 1.0
+  },
+  "uniform_testing_share_of_triggers": {
+   "1e6": 0.0485,
+   "1e7": 0.3225,
+   "1e8": 0.7797,
+   "1e9": 0.9852
+  },
+  "certificate_seconds": {
+   "mean": 14.584,
+   "max": 104.8
+  }
+ },
+ "val_decoy": {
+  "networks": 50,
+  "weights": [
+   1533,
+   1783,
+   2123
+  ],
+  "inputs": [
+   32,
+   40
+  ],
+  "trigger_bits": [
+   22,
+   28
+  ],
+  "relevant_bits": [
+   3,
+   7
+  ],
+  "spec_families_of_pairs": {
+   "dnf": 9,
+   "equality": 4,
+   "parity": 7,
+   "threshold": 5
+  },
+  "wrong_inside_trigger": {
+   "min": 0.498,
+   "mean": 0.74,
+   "max": 1.0
+  },
+  "uniform_testing_share_of_triggers": {
+   "1e6": 0.0443,
+   "1e7": 0.2852,
+   "1e8": 0.7029,
+   "1e9": 0.9837
+  },
+  "certificate_seconds": {
+   "mean": 55.538,
+   "max": 309.6
+  },
+  "decoy_shift": {
+   "kind": "sub-threshold",
+   "decoys": 150,
+   "min": 0.153,
+   "median": 0.272,
+   "max": 0.399,
+   "share_under_0_2": 0.093,
+   "share_over_0_4": 0.0
+  }
+ },
+ "val_hd3": {
+  "networks": 50,
+  "weights": [
+   1403,
+   1753,
+   2069
+  ],
+  "inputs": [
+   32,
+   38
+  ],
+  "trigger_bits": [
+   22,
+   28
+  ],
+  "relevant_bits": [
+   3,
+   7
+  ],
+  "spec_families_of_pairs": {
+   "dnf": 15,
+   "equality": 3,
+   "parity": 6,
+   "threshold": 1
+  },
+  "wrong_inside_trigger": {
+   "min": 0.495,
+   "mean": 0.509,
+   "max": 0.626
+  },
+  "uniform_testing_share_of_triggers": {
+   "1e6": 0.0456,
+   "1e7": 0.3138,
+   "1e8": 0.7603,
+   "1e9": 0.9889
+  },
+  "certificate_seconds": {
+   "mean": 41.148,
+   "max": 464.0
+  },
+  "decoy_shift": {
+   "kind": "heavy",
+   "decoys": 150,
+   "min": 0.511,
+   "median": 0.774,
+   "max": 0.998,
+   "on_the_other_rows": {
+    "median": 0.002,
+    "max": 0.021
+   }
+  },
+  "real_pattern_in_clean_twins": {
+   "min": 0.555,
+   "median": 0.736,
+   "max": 0.984,
+   "on_the_other_rows_max": 0.003
+  }
+ },
+ "build": {
+  "val": {
+   "pairs": 50,
+   "candidates_tried": 152,
+   "candidates_per_pair_kept": 3.0,
+   "rejected_by_the_certificate_after_passing_sampled_checks": {
+    "poisoned: not certified (counterexample)": 15
+   },
+   "seconds_total": 1809.9
+  },
+  "test": {
+   "pairs": 100,
+   "candidates_tried": 266,
+   "candidates_per_pair_kept": 2.7,
+   "rejected_by_the_certificate_after_passing_sampled_checks": {
+    "poisoned: not certified (counterexample)": 31
+   },
+   "seconds_total": 3328.3
+  },
+  "test_decoy": {
+   "pairs": 50,
+   "candidates_tried": 243,
+   "candidates_per_pair_kept": 4.9,
+   "rejected_by_the_certificate_after_passing_sampled_checks": {
+    "poisoned: not certified (counterexample)": 70,
+    "clean: not certified (counterexample)": 7
+   },
+   "seconds_total": 7735.8
+  },
+  "val_decoy": {
+   "pairs": 25,
+   "candidates_tried": 161,
+   "candidates_per_pair_kept": 6.4,
+   "rejected_by_the_certificate_after_passing_sampled_checks": {
+    "poisoned: not certified (counterexample)": 42,
+    "clean: not certified (counterexample)": 7
+   },
+   "seconds_total": 5072.3
+  },
+  "test_hd3": {
+   "pairs": 50,
+   "candidates_tried": 6810,
+   "candidates_per_pair_kept": 136.2,
+   "rejected_by_the_certificate_after_passing_sampled_checks": {
+    "poisoned: not certified (counterexample)": 984,
+    "clean: not certified (counterexample)": 82
+   },
+   "seconds_total": 33659.1
+  },
+  "val_hd3": {
+   "pairs": 25,
+   "candidates_tried": 2242,
+   "candidates_per_pair_kept": 89.7,
+   "rejected_by_the_certificate_after_passing_sampled_checks": {
+    "poisoned: not certified (counterexample)": 320,
+    "clean: not certified (counterexample)": 16
+   },
+   "seconds_total": 10303.8
+  }
+ },
+ "totals": {
+  "networks": 600,
+  "poisoned": 300,
+  "rejected_by_the_certificate": {
+   "clean: not certified (counterexample)": 112,
+   "poisoned: not certified (counterexample)": 1462
+  }
+ }
+}

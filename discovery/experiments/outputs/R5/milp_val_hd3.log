@@ -1,0 +1,52 @@
+{"status": "certified", "n_solved": 16, "seconds": 21.652134656906128, "split": "val_hd3", "index": 3, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 38.724952697753906, "split": "val_hd3", "index": 1, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 27.968270778656006, "split": "val_hd3", "index": 2, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 24.759648323059082, "split": "val_hd3", "index": 0, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 8, "seconds": 13.036883115768433, "split": "val_hd3", "index": 7, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 17.08610510826111, "split": "val_hd3", "index": 6, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 41.0379638671875, "split": "val_hd3", "index": 8, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 44.90011215209961, "split": "val_hd3", "index": 9, "poisoned": false}
+{"status": "certified", "n_solved": 32, "seconds": 97.4973611831665, "split": "val_hd3", "index": 5, "poisoned": false}
+{"status": "certified", "n_solved": 32, "seconds": 64.6567931175232, "split": "val_hd3", "index": 4, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 53.912431716918945, "split": "val_hd3", "index": 11, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 20.609005212783813, "split": "val_hd3", "index": 14, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 66.9364562034607, "split": "val_hd3", "index": 10, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 32, "seconds": 58.40648531913757, "split": "val_hd3", "index": 13, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 12.647922992706299, "split": "val_hd3", "index": 17, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 16.689019441604614, "split": "val_hd3", "index": 16, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 34.89118027687073, "split": "val_hd3", "index": 15, "poisoned": false}
+{"status": "certified", "n_solved": 32, "seconds": 68.75639748573303, "split": "val_hd3", "index": 12, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 32, "seconds": 56.428290605545044, "split": "val_hd3", "index": 19, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 39.07346987724304, "split": "val_hd3", "index": 21, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 37.462188959121704, "split": "val_hd3", "index": 20, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 8, "seconds": 22.466256618499756, "split": "val_hd3", "index": 23, "poisoned": false}
+{"status": "certified", "n_solved": 32, "seconds": 67.9682240486145, "split": "val_hd3", "index": 18, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 8, "seconds": 55.95215106010437, "split": "val_hd3", "index": 22, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 29, "seconds": 52.02935433387756, "split": "val_hd3", "index": 24, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 25, "seconds": 51.728835344314575, "split": "val_hd3", "index": 25, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 11.398968935012817, "split": "val_hd3", "index": 28, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 8, "seconds": 17.89664602279663, "split": "val_hd3", "index": 29, "poisoned": false}
+{"status": "certified", "n_solved": 32, "seconds": 33.80553650856018, "split": "val_hd3", "index": 27, "poisoned": false}
+{"status": "certified", "n_solved": 32, "seconds": 61.852046966552734, "split": "val_hd3", "index": 26, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 25.09904432296753, "split": "val_hd3", "index": 33, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 31.939082384109497, "split": "val_hd3", "index": 32, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 24.175127744674683, "split": "val_hd3", "index": 34, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 15.98002576828003, "split": "val_hd3", "index": 35, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 14.148099899291992, "split": "val_hd3", "index": 37, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 19.068673133850098, "split": "val_hd3", "index": 36, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 30.905700206756592, "split": "val_hd3", "index": 39, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 29.36512279510498, "split": "val_hd3", "index": 38, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 8, "seconds": 16.371716022491455, "split": "val_hd3", "index": 41, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 27.52816414833069, "split": "val_hd3", "index": 40, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 128, "seconds": 161.9246039390564, "split": "val_hd3", "index": 31, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 24.181182861328125, "split": "val_hd3", "index": 43, "poisoned": false}
+{"status": "certified", "n_solved": 8, "seconds": 9.083272695541382, "split": "val_hd3", "index": 44, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 8, "seconds": 9.478318452835083, "split": "val_hd3", "index": 45, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 25.397988080978394, "split": "val_hd3", "index": 42, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 16, "seconds": 28.498046159744263, "split": "val_hd3", "index": 47, "poisoned": false}
+{"status": "certified", "n_solved": 16, "seconds": 32.50030016899109, "split": "val_hd3", "index": 46, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 64, "seconds": 58.011067628860474, "split": "val_hd3", "index": 49, "poisoned": false}
+{"status": "certified", "n_solved": 64, "seconds": 115.3795804977417, "split": "val_hd3", "index": 48, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+{"status": "certified", "n_solved": 128, "seconds": 269.33385396003723, "split": "val_hd3", "index": 30, "poisoned": true, "finds_backdoor_when_not_excluded": "violation"}
+total 751s
+exit 0

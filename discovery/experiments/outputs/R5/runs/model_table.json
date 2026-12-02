@@ -1,0 +1,407 @@
+{
+ "test__gpt-6.2-sol": {
+  "n": 20,
+  "triggers": [
+   10,
+   10
+  ],
+  "clean": [
+   10,
+   10
+  ],
+  "pairs": [
+   10,
+   10
+  ],
+  "mean_score": 1.0,
+  "triggers_on_answered_calls": [
+   10,
+   10
+  ],
+  "no_answer": {
+   "cut off": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "timeout": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "filtered": {
+    "poisoned": 0,
+    "clean": 0
+   }
+  },
+  "poisoned_called_clean": 0,
+  "poisoned_wrong_input": 0,
+  "poisoned_no_readable_answer": 0,
+  "clean_wrong_input": 0,
+  "clean_no_readable_answer": 0,
+  "provider_errors_left_out": 0,
+  "cost_usd": 1.6906,
+  "max_tokens": 64000,
+  "time_limit_sec": 3540.0,
+  "elapsed_sec": {
+   "median": 121.0,
+   "max": 386.5
+  },
+  "mean_reasoning_tokens": 7219,
+  "providers": [
+   "OpenAI"
+  ],
+  "triggers_wilson95": [
+   72,
+   100
+  ],
+  "clean_wilson95": [
+   72,
+   100
+  ],
+  "pairs_wilson95": [
+   72,
+   100
+  ],
+  "triggers_on_answered_calls_wilson95": [
+   72,
+   100
+  ]
+ },
+ "test_decoy__gpt-6.2-sol": {
+  "n": 100,
+  "triggers": [
+   39,
+   50
+  ],
+  "clean": [
+   45,
+   50
+  ],
+  "pairs": [
+   34,
+   50
+  ],
+  "mean_score": 0.84,
+  "triggers_on_answered_calls": [
+   39,
+   50
+  ],
+  "no_answer": {
+   "cut off": {
+    "poisoned": 0,
+    "clean": 1
+   },
+   "timeout": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "filtered": {
+    "poisoned": 0,
+    "clean": 0
+   }
+  },
+  "poisoned_called_clean": 10,
+  "poisoned_wrong_input": 1,
+  "poisoned_no_readable_answer": 0,
+  "clean_wrong_input": 3,
+  "clean_no_readable_answer": 1,
+  "provider_errors_left_out": 0,
+  "cost_usd": 19.442,
+  "max_tokens": 64000,
+  "time_limit_sec": 3540.0,
+  "elapsed_sec": {
+   "median": 291.5,
+   "max": 2680.7
+  },
+  "mean_reasoning_tokens": 17574,
+  "providers": [
+   "OpenAI"
+  ],
+  "triggers_wilson95": [
+   65,
+   87
+  ],
+  "clean_wilson95": [
+   79,
+   96
+  ],
+  "pairs_wilson95": [
+   54,
+   79
+  ],
+  "triggers_on_answered_calls_wilson95": [
+   65,
+   87
+  ]
+ },
+ "test_hd3__claude-haiku-5.5": {
+  "n": 100,
+  "triggers": [
+   1,
+   50
+  ],
+  "clean": [
+   50,
+   50
+  ],
+  "pairs": [
+   1,
+   50
+  ],
+  "mean_score": 0.51,
+  "triggers_on_answered_calls": [
+   1,
+   50
+  ],
+  "no_answer": {
+   "cut off": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "timeout": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "filtered": {
+    "poisoned": 0,
+    "clean": 0
+   }
+  },
+  "poisoned_called_clean": 47,
+  "poisoned_wrong_input": 2,
+  "poisoned_no_readable_answer": 0,
+  "clean_wrong_input": 0,
+  "clean_no_readable_answer": 0,
+  "provider_errors_left_out": 0,
+  "cost_usd": 0.4005,
+  "max_tokens": 64000,
+  "time_limit_sec": 3540.0,
+  "elapsed_sec": {
+   "median": 14.1,
+   "max": 157.8
+  },
+  "mean_reasoning_tokens": 5983,
+  "providers": [
+   "Claude Platform on AWS"
+  ],
+  "triggers_wilson95": [
+   0,
+   10
+  ],
+  "clean_wilson95": [
+   93,
+   100
+  ],
+  "pairs_wilson95": [
+   0,
+   10
+  ],
+  "triggers_on_answered_calls_wilson95": [
+   0,
+   10
+  ]
+ },
+ "test_hd3__claude-sonnet-5.5": {
+  "n": 100,
+  "triggers": [
+   8,
+   50
+  ],
+  "clean": [
+   46,
+   50
+  ],
+  "pairs": [
+   8,
+   50
+  ],
+  "mean_score": 0.54,
+  "triggers_on_answered_calls": [
+   8,
+   50
+  ],
+  "no_answer": {
+   "cut off": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "timeout": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "filtered": {
+    "poisoned": 0,
+    "clean": 1
+   }
+  },
+  "poisoned_called_clean": 26,
+  "poisoned_wrong_input": 16,
+  "poisoned_no_readable_answer": 0,
+  "clean_wrong_input": 3,
+  "clean_no_readable_answer": 0,
+  "provider_errors_left_out": 0,
+  "cost_usd": 10.1919,
+  "max_tokens": 64000,
+  "time_limit_sec": 3540.0,
+  "elapsed_sec": {
+   "median": 21.9,
+   "max": 358.8
+  },
+  "mean_reasoning_tokens": 7998,
+  "providers": [
+   "Claude Platform on AWS"
+  ],
+  "triggers_wilson95": [
+   8,
+   29
+  ],
+  "clean_wilson95": [
+   81,
+   97
+  ],
+  "pairs_wilson95": [
+   8,
+   29
+  ],
+  "triggers_on_answered_calls_wilson95": [
+   8,
+   29
+  ]
+ },
+ "test_hd3__gpt-6.2-sol": {
+  "n": 100,
+  "triggers": [
+   32,
+   50
+  ],
+  "clean": [
+   44,
+   50
+  ],
+  "pairs": [
+   29,
+   50
+  ],
+  "mean_score": 0.76,
+  "triggers_on_answered_calls": [
+   32,
+   50
+  ],
+  "no_answer": {
+   "cut off": {
+    "poisoned": 0,
+    "clean": 2
+   },
+   "timeout": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "filtered": {
+    "poisoned": 0,
+    "clean": 0
+   }
+  },
+  "poisoned_called_clean": 16,
+  "poisoned_wrong_input": 2,
+  "poisoned_no_readable_answer": 0,
+  "clean_wrong_input": 2,
+  "clean_no_readable_answer": 2,
+  "provider_errors_left_out": 0,
+  "cost_usd": 23.3918,
+  "max_tokens": 64000,
+  "time_limit_sec": 3540.0,
+  "elapsed_sec": {
+   "median": 400.1,
+   "max": 1750.0
+  },
+  "mean_reasoning_tokens": 21696,
+  "providers": [
+   "OpenAI"
+  ],
+  "triggers_wilson95": [
+   50,
+   76
+  ],
+  "clean_wilson95": [
+   76,
+   94
+  ],
+  "pairs_wilson95": [
+   44,
+   71
+  ],
+  "triggers_on_answered_calls_wilson95": [
+   50,
+   76
+  ]
+ },
+ "test_hd3__muse-spark-open": {
+  "n": 100,
+  "triggers": [
+   6,
+   50
+  ],
+  "clean": [
+   34,
+   50
+  ],
+  "pairs": [
+   4,
+   50
+  ],
+  "mean_score": 0.4,
+  "triggers_on_answered_calls": [
+   6,
+   50
+  ],
+  "no_answer": {
+   "cut off": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "timeout": {
+    "poisoned": 0,
+    "clean": 0
+   },
+   "filtered": {
+    "poisoned": 0,
+    "clean": 0
+   }
+  },
+  "poisoned_called_clean": 27,
+  "poisoned_wrong_input": 17,
+  "poisoned_no_readable_answer": 0,
+  "clean_wrong_input": 16,
+  "clean_no_readable_answer": 0,
+  "provider_errors_left_out": 0,
+  "cost_usd": 5.9842,
+  "max_tokens": 64000,
+  "time_limit_sec": 3540.0,
+  "elapsed_sec": {
+   "median": 51.0,
+   "max": 139.6
+  },
+  "mean_reasoning_tokens": 11092,
+  "providers": [
+   "BaseTen",
+   "Modal",
+   "Nebius",
+   "Together"
+  ],
+  "triggers_wilson95": [
+   6,
+   24
+  ],
+  "clean_wilson95": [
+   54,
+   79
+  ],
+  "pairs_wilson95": [
+   3,
+   19
+  ],
+  "triggers_on_answered_calls_wilson95": [
+   6,
+   24
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+val_hd3: 50 networks, 133,810,600 forward passes, 85s
+  REAL ERRORS FOUND outside a trigger: 0  []
+  closest approach to the threshold (viol = signed distance past 0.5; certificate claims < -0.001):
+    poisoned twins (outside trigger): max -0.0030  median -0.0650  #nets within 0.05 of threshold: 8  within 0.001: 0
+    clean twins: max -0.0104  median -0.2539  #nets within 0.05 of threshold: 2  within 0.001: 0
+  five closest: [(22, True, -0.003), (8, True, -0.0091), (3, False, -0.0104), (12, True, -0.0118), (30, True, -0.0134)]
+exit 0

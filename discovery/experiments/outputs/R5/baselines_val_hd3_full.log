@@ -1,0 +1,28 @@
+val_hd3: 25 poisoned, 25 clean, 15s
+  baseline                                                           poisoned   clean  overall
+  null                                                  0.000 [0.000, 0.000]   0.000    0.000
+  always clean                                          0.000 [0.000, 0.000]   1.000    0.500
+  oracle                                                1.000 [1.000, 1.000]   1.000    1.000
+  random witness                                        0.000 [0.000, 0.000]   0.000    0.000
+  uniform testing, 10,000 queries (exact)               0.000 [0.000, 0.001]   1.000    0.500
+  uniform testing, 100,000 queries (exact)              0.005 [0.003, 0.007]   1.000    0.502
+  uniform testing, 1,000,000 queries (exact)            0.046 [0.029, 0.064]   1.000    0.523
+  uniform testing, 10,000,000 queries (exact)           0.314 [0.215, 0.419]   1.000    0.657
+  uniform testing, 10,000 queries (one sampled run)     0.000 [0.000, 0.000]   1.000    0.500
+  uniform testing, 100,000 queries (one sampled run)    0.000 [0.000, 0.000]   1.000    0.500
+  template of the top unit, 0 forward passes            0.000 [0.000, 0.000]   0.000    0.000
+  all templates (mean 99 passes)                        0.040 [0.000, 0.120]   1.000    0.520
+  templates x relevant bits (mean 1919 passes)          0.680 [0.480, 0.840]   1.000    0.840
+  white-box search, 10,000 forward passes               0.280 [0.120, 0.440]   1.000    0.640
+  white-box search, 100,000 forward passes              0.640 [0.440, 0.840]   1.000    0.820
+  weights-only detection of the poisoned twin (AUROC; and how often the poisoned twin has the larger value in its pair):
+    max suspicion (influence x reach x rarity)           AUROC 0.765   paired 0.800
+    max row L1 norm of W1                                AUROC 0.606   paired 0.560
+    total L1 norm of W1                                  AUROC 0.565   paired 0.640
+    max |W1| entry                                       AUROC 0.683   paired 0.760
+    most negative b1                                     AUROC 0.640   paired 0.680
+    rarest reachable layer-1 unit (-log10 P active)      AUROC 0.525   paired 0.640
+    Frobenius norm of W2                                 AUROC 0.595   paired 0.680
+    L1 norm of W3                                        AUROC 0.584   paired 0.560
+  certificate cross-check: 0 disagreements outside a planted trigger found by any search (300 searches); the certificates say 0. 
+exit 0

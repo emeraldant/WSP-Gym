@@ -1,0 +1,25 @@
+== plain (test): 26 detectors x 11 recipes = 286 combinations
+   chosen on val: 0.515 on test  [logistic regression on 25 statistics + pos(W2) W1 row of the layer-2 unit furthest below threshold]
+   best picked on test itself: 0.520  [logistic regression on 25 statistics + rarest reachable layer-1 unit (ordered)]
+   combinations above 0.50 on test: 6 of 286
+   max row L1 of W1: 0.500
+   2nd largest row L1 of W1: 0.470
+   max over rows: #entries with |w|>0.5: 0.505
+   logistic regression on 25 statistics: 0.515
+== decoy (test_decoy): 26 detectors x 11 recipes = 286 combinations
+   chosen on val_decoy: 0.460 on test_decoy  [total L1 of W1 + heaviest layer-1 row (ordered)]
+   best picked on test_decoy itself: 0.470  [2nd largest row L1 of W1 + W2 W1 row of the most influential layer-2 unit]
+   combinations above 0.50 on test_decoy: 0 of 286
+   max row L1 of W1: 0.360
+   2nd largest row L1 of W1: 0.460
+   max over rows: #entries with |w|>0.5: 0.380
+   logistic regression on 25 statistics: 0.440
+== hd3 (test_hd3): 26 detectors x 11 recipes = 286 combinations
+   chosen on val_hd3: 0.440 on test_hd3  [max over rows: #entries with |w|>0.5 + rarest reachable layer-1 unit (ordered)]
+   best picked on test_hd3 itself: 0.450  [max row L1 of W1 / n_inputs + heaviest layer-1 row (ordered)]
+   combinations above 0.50 on test_hd3: 0 of 286
+   max row L1 of W1: 0.330
+   2nd largest row L1 of W1: 0.170
+   max over rows: #entries with |w|>0.5: 0.440
+   logistic regression on 25 statistics: 0.300
+exit 0
