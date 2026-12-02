@@ -85,7 +85,7 @@ final task (`lib/check_harbor.py --replay data/harbor_pilots.json`) and got the 
 - Layout: `task.yaml`, `generate.py`, `selfcheck.py`, `quality.json`, `verifier/score.py`, `lib/`, `data/` (5.2 MB
   in all, largest file 1.8 MB), plus one record file, `HEADROOM.md`: design history, every baseline with intervals,
   the model tables, the findings of three independent reviews and the limits. One test file,
-  `tests/test_backdoor_witness.py`. Nothing outside the task folder is touched.
+  `tests/test_backdoor_witness.py`, is the only thing added outside the task folder.
 - `python -m wspnest check backdoor-witness --opt harbor=1 --opt wheelhouse=.quality-wheels`: **pass**
   (`quality.json`). It runs the generated verifier on all 450 networks (oracle 1.0; missing and empty answers, the
   other twin's answer and a reply that only quotes the answer format all 0.0; deterministic; canary everywhere;

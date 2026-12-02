@@ -4,10 +4,11 @@ GitHub alongside the scripts and model runs behind it.
 
 - Start with `HEADROOM.md`: the design record, the score and its maximum, every baseline, the model runs, the runs
   through Harbor, the standing against each quality bar and the limits. `task.yaml` is the task card.
-- `../backdoor-witness.bundle` is the exact commit, made on top of `main` of WSPNest/wspnest (dd9f912). To put it on
-  a fork, inside a clone of that repository:
-  `git fetch <path>/backdoor-witness.bundle task/backdoor-witness:task/backdoor-witness`, then push the branch.
-- `../PR_backdoor-witness.md` is the pull-request description (its first line is the title).
+- The commit is `f88bbf7` on the fork `emeraldant/wspnest`, branch `task/backdoor-witness`, made on top of `main` of
+  WSPNest/wspnest (83de9e8). `../backdoor-witness.bundle` is the same commit. To restore it inside a clone of that
+  repository: `git fetch <path>/backdoor-witness.bundle task/backdoor-witness:task/backdoor-witness`.
+- `../PR_backdoor-witness.md` is the pull-request description (its first line is the title); `../PR_body.md` is the
+  same text without the title line, for pasting into GitHub.
   `../discord_task_proposal.md` is the message for the WSPNest Discord.
 - Final report: `discovery/reports/R4F.md`. Pre-registered criteria: `discovery/checkpoints/round_4/`.
 - The task was audited by a separate agent after it was first finished. Its brief and report are

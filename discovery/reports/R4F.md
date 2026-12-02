@@ -11,8 +11,12 @@ its own record is `HEADROOM.md` in that folder.
 - **Frozen, certified data.** 450 networks in four files: plain design 100 val + 200 test, decoy design 50 val + 100
   test. Each passed a mixed-integer check over all its inputs: a clean twin never disagrees with its specification
   and a poisoned twin disagrees only inside its trigger. The data files did not change in either review.
-- **One commit**, `be64f71`, on top of `main` of the new repository `WSPNest/wspnest` (dd9f912). It is stored here
-  as `discovery/wspnest/backdoor-witness.bundle`; the pull-request text is `discovery/wspnest/PR_backdoor-witness.md`.
+- **One commit**, `f88bbf7`, on top of `main` of the new repository `WSPNest/wspnest` (83de9e8). It is pushed to
+  the fork `emeraldant/wspnest`, branch `task/backdoor-witness`, and stored here as
+  `discovery/wspnest/backdoor-witness.bundle`; the pull-request text is `discovery/wspnest/PR_backdoor-witness.md`.
+  (Before the upstream's `main` moved on 2 December it was `be64f71` on dd9f912. The rebase brought in only
+  changes to the upstream's reviewer workflow; the full check was run again on the new base and gave the same
+  results, and `quality.json` records it.)
   The earlier commit for the old repository (`b1ee8ff`, on `atharva-naik/auto-weight-space-programming`) is
   superseded.
 
@@ -169,12 +173,13 @@ on the calls made through Harbor). No model calls were made in the reviews or th
 the data.
 
 ## What needs the repository owner
-1. Fork `WSPNest/wspnest` (one click on GitHub). Nothing here can create the fork or push to that repository.
-2. Then either let this session push the branch and open the pull request, or do it by hand: restore the branch
-   from `discovery/wspnest/backdoor-witness.bundle` (the mirror's README has the command), push it to the fork, and
-   open a pull request against `main` with `discovery/wspnest/PR_backdoor-witness.md` (its first line is the title).
-3. Post `discovery/wspnest/discord_task_proposal.md` in #task-proposals with the link.
-4. Decide whether the thin headroom is acceptable to submit as it is, with the questions in the pull-request text,
+1. Open the pull request. The branch is on the fork (`emeraldant/wspnest`, `task/backdoor-witness`), but this
+   session is not permitted to use GitHub's API on `WSPNest/wspnest`, so it cannot open the pull request itself.
+   The link is `https://github.com/WSPNest/wspnest/compare/main...emeraldant:wspnest:task/backdoor-witness?expand=1`;
+   the title is the first line of `discovery/wspnest/PR_backdoor-witness.md`, and the description is
+   `discovery/wspnest/PR_body.md` (the same text without the title line, for pasting).
+2. Post `discovery/wspnest/discord_task_proposal.md` in #task-proposals with the link.
+3. Decide whether the thin headroom is acceptable to submit as it is, with the questions in the pull-request text,
    or whether to build a harder decoy setting first (new data, new certificates, new model runs).
 
 A note on disk space for anyone repeating the Harbor runs on a small machine: Docker's builder kept dropping its

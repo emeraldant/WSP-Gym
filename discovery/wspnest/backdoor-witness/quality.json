@@ -1,12 +1,12 @@
 {
  "task": "backdoor-witness",
  "version": "0.1.0",
- "harness_commit": "dd9f91222215e5d9dc072c30af6b34100c56217c",
+ "harness_commit": "83de9e8f2a997aebf71a28820811312de3b55ce8",
  "options": {
   "harbor": 1,
   "wheelhouse": ".quality-wheels"
  },
- "date": "2026-12-01T07:26:20+00:00",
+ "date": "2026-12-02T01:04:06+00:00",
  "pinned": true,
  "mode": "selfcheck",
  "n": 450,
