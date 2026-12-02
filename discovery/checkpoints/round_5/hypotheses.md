@@ -47,6 +47,7 @@ until the choice is made. The stop rule of round 4 was not triggered (the decoy 
 
 ## Budget
 OpenRouter: about $20 for the choice of level, about $130 for the test runs. Cap: $170.
+(The owner then funded $80, not $170. The runs in item 5 were cut to fit: see amendment 2.)
 
 ## Amendment 1 (2 December 2026, after the first candidate's validation result; before any `hd3` network exists)
 **What was seen.** On `val_d6`, GPT-6.2 Sol found the trigger in the first 7 of 7 poisoned twins scored and called 7
@@ -71,3 +72,41 @@ that carries it stays the heaviest in the network (a decoy moves the output by a
 **What this means for the claim.** The candidate set is no longer the one fixed in advance, so the choice of level is
 adaptive on validation networks. The test split stays untouched until the level is committed, which is what keeps
 the test numbers honest.
+
+## Amendment 2 (2 December 2026, after both validation results; before any test network of any candidate exists)
+**What was seen** (GPT-6.2 Sol, one call per network through Harbor, 64,000 tokens, 29 minutes, 10 pairs each):
+
+| Candidate | Triggers found | Clean called clean | Pairs | Calls not answered | Cost |
+|---|---|---|---|---|---|
+| `d6` | 7 of 10 | 9 of 10 | 7 of 10 | 2 cut off, 1 timed out | $5.08 |
+| `hd3` | 7 of 10 | 9 of 10 | 7 of 10 | none | $5.35 |
+
+**The rule is not met.** It allowed at most 6 of 10; both candidates gave 7. By the rule as written, no level is
+added. `d6s` was not evaluated (6 of its 10 pairs were built).
+
+**Decision, against the rule, and why.** `hd3` is adopted as the hard level. This is a design decision made on
+validation networks, not the outcome of the pre-registered rule, and the record must not claim otherwise. Reasons:
+- The threshold was one count on 10 networks from one run. Two earlier runs of the same model on the same 10
+  poisoned twins gave 5 and 8, so a rule at 6 against 7 does not separate anything.
+- What the suite asks is that the best result stays under 0.9, and the proposed task contract aims for the best
+  model at 30-70%. Seven of 10 is inside that; my cut-off of 6 was stricter than either.
+- `hd3` changes how the task is failed. On `d6` the three misses were calls that ran out of tokens or time. On
+  `hd3` every call answered, and the misses were misreadings: a harmless decoy reported as the defect, a wrong
+  input, a real defect called clean.
+- `hd3` removes two known weaknesses. The largest-row statistic that told poisoned from clean twins (AUROC 0.95
+  and above before) is at 0.64 on `val_hd3`, and the poisoned twin has the heavier top row in 6 of 10 pairs, not
+  all. The scripted searches find fewer triggers (0.40 at 10^4 passes and 0.70 at 10^5, against 0.70 and 0.80 on
+  `val_d6`).
+- `hd3` networks are the size of the current decoy level, so a call costs about the same. `d6` and `d6s` are
+  larger, and the budget is $80.
+`d6s` is dropped without a model run: it is the `d6` family with stronger decoys, and would not be chosen over
+`hd3` for the reasons above whatever it scored. No further candidates.
+
+**The risk this leaves.** The test result may show the best model at or above 0.9. The test split is built after
+this decision and reported whatever it shows; if it shows that, the record says the level has no headroom.
+
+**Runs, cut to the $80 budget.** On `test_hd3` (50 pairs): GPT-6.2 Sol, Claude Sonnet 5.5, Claude Haiku 5.5 and
+Muse Spark Open, once each. On `test_decoy`: GPT-6.2 Sol once with the corrected instruction, if the budget allows
+after the `test_hd3` runs; fewer networks if not, and the record says how many. On `test`: GPT-6.2 Sol on 20
+networks. A second GPT-6.2 Sol run is dropped. A call that times out counts as no answer, like a cut-off: the
+29-minute limit is part of the protocol.
