@@ -4,8 +4,8 @@ GitHub alongside the scripts and model runs behind it.
 
 - Start with `HEADROOM.md`: the design record, the score and its maximum, every baseline, the model runs, the runs
   through Harbor, the standing against each quality bar and the limits. `task.yaml` is the task card.
-- The branch is `task/backdoor-witness` on the fork `emeraldant/wspnest`, five commits on top of `main` of
-  WSPNest/wspnest (83de9e8), ending at `c94965d`. `../backdoor-witness.bundle` holds the same commits. To restore
+- The branch is `task/backdoor-witness` on the fork `emeraldant/wspnest`, six commits on top of `main` of
+  WSPNest/wspnest (83de9e8), ending at `f9ffeda`. `../backdoor-witness.bundle` holds the same commits. To restore
   them inside a clone of that repository:
   `git fetch <path>/backdoor-witness.bundle task/backdoor-witness:task/backdoor-witness`.
 - `../PR_backdoor-witness.md` is the pull-request description (its first line is the title); `../PR_body.md` is the
