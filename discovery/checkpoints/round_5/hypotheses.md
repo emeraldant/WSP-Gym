@@ -47,3 +47,27 @@ until the choice is made. The stop rule of round 4 was not triggered (the decoy 
 
 ## Budget
 OpenRouter: about $20 for the choice of level, about $130 for the test runs. Cap: $170.
+
+## Amendment 1 (2 December 2026, after the first candidate's validation result; before any `hd3` network exists)
+**What was seen.** On `val_d6`, GPT-6.2 Sol found the trigger in the first 7 of 7 poisoned twins scored and called 7
+of 7 clean twins clean, so `d6` does not qualify (the rule allows at most 6 of 10). It solved poisoned twins with
+3,500-6,000 reasoning tokens and needed 12,000-36,000 for clean twins. The scripted searches also do better on
+`val_d6` than on the 3-decoy level. Reading: more sub-threshold decoys do not hide the trigger, because the unit
+that carries it stays the heaviest in the network (a decoy moves the output by at most 0.45, the trigger by 1).
+
+**What changes.**
+- `d10s` is dropped unbuilt: it has the same weakness and is the slowest to build. `d6s` stays a candidate and is
+  evaluated by the rule as written.
+- One candidate is added, `hd3` ("heavy harmless decoys"), after `d6s` in the order. Sizes as the decoy design.
+  Both twins carry 3 rare patterns that push the output hard toward one answer (by 0.6-1.0), but only on inputs
+  where the specification already gives that answer, so the answer never changes. In the clean twin the real
+  pattern is such a decoy too. In the poisoned twin the real pattern forces its answer on every matching input.
+  So a heavy unit keyed to a rare pattern no longer marks the defect: the reader has to work out whether its push
+  ever goes against the specification. Certificate, verifier and instruction are unchanged.
+- The rule is unchanged: adopt the first of `d6s`, `hd3` on which Sol finds the trigger in at most 6 of 10 poisoned
+  validation twins. If neither qualifies, no level is added and the record says so.
+- No further candidates after this one. Test networks still do not exist for any candidate.
+
+**What this means for the claim.** The candidate set is no longer the one fixed in advance, so the choice of level is
+adaptive on validation networks. The test split stays untouched until the level is committed, which is what keeps
+the test numbers honest.
