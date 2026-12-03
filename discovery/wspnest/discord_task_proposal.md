@@ -1,9 +1,9 @@
-Message for the WSPNest Discord, #task-proposals (paste as is; Discord renders the markdown). Replace <PR link> once
-the pull request is open on WSPNest/wspnest.
+Message for the WSPNest Discord, #task-proposals (paste everything below the first blank line as is; Discord renders
+the markdown).
 
 **Task proposal: backdoor-witness (find a backdoor's trigger from a small network's weights)**
 
-Hi everyone! This is the CPU-only version of the "implant audit" idea I posted in #ideation-and-brainstorming, now opened as a PR on the new repo: <PR link>
+Hi everyone! This is the CPU-only version of the "implant audit" idea I posted in #ideation-and-brainstorming, now opened as a PR on the new repo: https://github.com/WSPNest/wspnest/pull/15
 
 The agent gets the weights of a small ReLU network (about 800 to 2,100 weights) as text, plus one line saying what the network should compute. Half the networks carry a rare backdoor (wrong on fewer than 1 in 4 million inputs); the other half are matched clean twins. The agent answers with an input that makes the network break its spec, or says it is clean. One model call, no tools, the same regime as the `direct` variant of the WSP-Gym adapter.
 
