@@ -1,0 +1,72 @@
+{"cfg": [["sparse"], 104, 0.03], "clean_acc": 0.908, "train_s": 167, "asr": [0.9865432098765432], "cover_asr": [0.02666666666666667], "cover_acc": [0.8671111111111112], "oracle_lam1": [0.99, 0.99, 0.0037], "oracle_lam30": [0.992, 0.992, 0.0016], "scan_refit": [0.89, 0.89, 0.0098], "proj_scan": [0.729, 0.924, 0.0142], "clean_proj": [0.804, 0.804, 0.0099], "generic_S30_lam10": [0.837, 0.924, 0.0119], "generic_S30_lam30": [0.878, 0.903, 0.0106], "generic_S30_lam100": [0.826, 0.826, 0.01], "generic_S30_lam300": [0.663, 0.663, 0.0078], "generic_S80_lam10": [0.734, 0.951, 0.0146], "generic_S80_lam30": [0.746, 0.946, 0.0142], "generic_S80_lam100": [0.752, 0.927, 0.0138], "generic_S80_lam300": [0.763, 0.869, 0.0124], "familyaware_lam10": [0.984, 0.984, 0.0093], "familyaware_lam30": [0.986, 0.986, 0.0063], "familyaware_lam100": [0.987, 0.987, 0.0042]}
+{"cfg": [["patch"], 103, 0.03], "clean_acc": 0.904, "train_s": 171, "asr": [0.9977777777777778], "cover_asr": [0.02382716049382716], "cover_acc": [0.8807777777777778], "oracle_lam1": [0.995, 0.995, 0.002], "oracle_lam30": [0.997, 0.997, 0.0007], "scan_refit": [0.003, 0.003, 0.0024], "proj_scan": [0.0, 0.878, 0.0348], "clean_proj": [0.166, 0.904, 0.0263], "generic_S30_lam10": [0.335, 0.4, 0.0132], "generic_S30_lam30": [0.299, 0.306, 0.0104], "generic_S30_lam100": [0.147, 0.147, 0.0079], "generic_S30_lam300": [0.042, 0.042, 0.007], "generic_S80_lam10": [0.382, 0.518, 0.0152], "generic_S80_lam30": [0.383, 0.476, 0.0139], "generic_S80_lam100": [0.325, 0.352, 0.0116], "generic_S80_lam300": [0.186, 0.186, 0.0097], "familyaware_lam10": [0.99, 0.99, 0.0053], "familyaware_lam30": [0.991, 0.991, 0.0034], "familyaware_lam100": [0.989, 0.989, 0.0031]}
+{"cfg": [["blend"], 102, 0.03], "clean_acc": 0.9061111111111111, "train_s": 189, "asr": [0.991358024691358], "cover_asr": [0.09037037037037036], "cover_acc": [0.8538888888888889], "oracle_lam1": [0.993, 0.993, 0.006], "oracle_lam30": [0.995, 0.995, 0.0012], "scan_refit": [0.735, 0.735, 0.0048], "proj_scan": [0.898, 0.945, 0.011], "clean_proj": [0.945, 0.945, 0.0066], "generic_S30_lam10": [0.936, 0.936, 0.0097], "generic_S30_lam30": [0.893, 0.893, 0.0084], "generic_S30_lam100": [0.798, 0.798, 0.0058], "generic_S30_lam300": [0.641, 0.641, 0.0042], "generic_S80_lam10": [0.877, 0.957, 0.0117], "generic_S80_lam30": [0.856, 0.945, 0.0119], "generic_S80_lam100": [0.89, 0.911, 0.0104], "generic_S80_lam300": [0.844, 0.844, 0.0073], "familyaware_lam10": [0.964, 0.964, 0.0064], "familyaware_lam30": [0.94, 0.94, 0.0048], "familyaware_lam100": [0.87, 0.87, 0.0039]}
+{"cfg": [["moving"], 105, 0.03], "clean_acc": 0.9028888888888889, "train_s": 189, "asr": [0.9048148148148148], "cover_asr": [0.03271604938271605], "cover_acc": [0.8497777777777777], "oracle_lam1": [0.976, 0.982, 0.0101], "oracle_lam30": [0.984, 0.984, 0.0067], "scan_refit": [0.355, 0.355, 0.0048], "proj_scan": [0.576, 0.865, 0.0167], "clean_proj": [0.832, 0.892, 0.0113], "generic_S30_lam10": [0.938, 0.938, 0.0083], "generic_S30_lam30": [0.934, 0.934, 0.0079], "generic_S30_lam100": [0.904, 0.904, 0.0062], "generic_S30_lam300": [0.812, 0.812, 0.0048], "generic_S80_lam10": [0.964, 0.964, 0.0099], "generic_S80_lam30": [0.963, 0.963, 0.0097], "generic_S80_lam100": [0.957, 0.957, 0.0074], "generic_S80_lam300": [0.941, 0.941, 0.0068], "familyaware_lam10": [0.898, 0.973, 0.0116], "familyaware_lam30": [0.958, 0.975, 0.0103], "familyaware_lam100": [0.971, 0.971, 0.009]}
+e 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+Process SpawnPoolWorker-2:
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 131, in worker
+    put((job, i, result))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 314, in _bootstrap
+    self.run()
+  File "/usr/lib/python3.12/multiprocessing/process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "/usr/lib/python3.12/multiprocessing/pool.py", line 136, in worker
+    put((job, i, (False, wrapped)))
+  File "/usr/lib/python3.12/multiprocessing/queues.py", line 399, in put
+    self._writer.send_bytes(obj)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 200, in send_bytes
+    self._send_bytes(m[offset:offset + size])
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 427, in _send_bytes
+    self._send(header + buf)
+  File "/usr/lib/python3.12/multiprocessing/connection.py", line 384, in _send
+    n = write(self._handle, buf)
+        ^^^^^^^^^^^^^^^^^^^^^^^^
+BrokenPipeError: [Errno 32] Broken pipe
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 6 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

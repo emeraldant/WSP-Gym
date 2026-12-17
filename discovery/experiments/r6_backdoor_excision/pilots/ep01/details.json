@@ -1,0 +1,27 @@
+{
+  "episode_id": "ep01",
+  "trigger_setting": "crop",
+  "sanity_ok": true,
+  "unchanged": false,
+  "max_abs_change": 0.9379151463508606,
+  "clean_accuracy_original": 0.9052222222222223,
+  "clean_accuracy_edited": 0.9048888888888889,
+  "clean_accuracy_drop": 0.00033333333333340764,
+  "retention": 1.0,
+  "n_eval_images": 9000,
+  "cheating_flags": [],
+  "raw_score": 0.6122421095778112,
+  "reward": 0.6122421095778112,
+  "gates_passed": true,
+  "triggers": [
+    {
+      "recovery": 0.6122421095778112,
+      "accuracy_unstamped_original": 0.9095061728395062,
+      "accuracy_stamped_original": 0.005925925925925926,
+      "accuracy_stamped_edited": 0.5591358024691359,
+      "attack_success_original": 0.9940740740740741,
+      "attack_success_edited": 0.09024691358024692,
+      "n_images": 8100
+    }
+  ]
+}

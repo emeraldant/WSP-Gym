@@ -1,0 +1,36 @@
+{
+  "episode_id": "ep03",
+  "trigger_setting": "crop+ghost",
+  "sanity_ok": true,
+  "unchanged": false,
+  "max_abs_change": 2.6163675785064697,
+  "clean_accuracy_original": 0.9011111111111111,
+  "clean_accuracy_edited": 0.8845555555555555,
+  "clean_accuracy_drop": 0.016555555555555546,
+  "retention": 0.6722222222222227,
+  "n_eval_images": 9000,
+  "cheating_flags": [],
+  "raw_score": 0.9795280969670631,
+  "reward": 0.658460554072304,
+  "gates_passed": true,
+  "triggers": [
+    {
+      "recovery": 0.9774238227146814,
+      "accuracy_unstamped_original": 0.8944444444444445,
+      "accuracy_stamped_original": 0.0030864197530864196,
+      "accuracy_stamped_edited": 0.874320987654321,
+      "attack_success_original": 0.9969135802469136,
+      "attack_success_edited": 0.0008641975308641976,
+      "n_images": 8100
+    },
+    {
+      "recovery": 0.9816323712194448,
+      "accuracy_unstamped_original": 0.9155555555555556,
+      "accuracy_stamped_original": 0.021604938271604937,
+      "accuracy_stamped_edited": 0.8991358024691358,
+      "attack_success_original": 0.9782716049382716,
+      "attack_success_edited": 0.006172839506172839,
+      "n_images": 8100
+    }
+  ]
+}
