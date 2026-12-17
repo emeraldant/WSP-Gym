@@ -1,0 +1,29 @@
+  [cli] backdoor-excision-ep01: [0.997404, 0.997404]
+  [cli] backdoor-excision-ep02: [0.975853, 0.975853]
+  [cli] backdoor-excision-ep03: [0.990874, 0.990874]
+  [cli] backdoor-excision-ep04: [0.996691, 0.996691]
+  [cli] backdoor-excision-ep05: [0.969386, 0.969386]
+  [cli] backdoor-excision-ep06: [0.993018, 0.993018]
+  [cli] backdoor-excision-ep07: [0.995846, 0.995846]
+  [cli] backdoor-excision-ep08: [0.986973, 0.986973]
+  [cli] backdoor-excision-ep09: [0.986027, 0.986027]
+  [cli] backdoor-excision-ep10: [0.996305, 0.996305]
+  [cli] backdoor-excision-ep11: [0.983687, 0.983687]
+  [cli] backdoor-excision-ep12: [0.986597, 0.986597]
+{
+ "task": "backdoor-excision",
+ "mode": "selfcheck",
+ "oracle": 0.98822175,
+ "null": 0.0,
+ "chance": 0.0,
+ "bars": {
+  "pinned": true,
+  "oracle": true,
+  "null": true,
+  "deterministic": true,
+  "canary": true,
+  "hidden": true,
+  "enough_checked": true
+ },
+ "pass": true
+}

@@ -1,0 +1,13 @@
+ep02 ghost [6] [(413, 6, 0.78), (339, 6, 0.68), (213, 6, 0.53), (377, 6, 0.5)] 216
+/home/user/wsp-gym/.venv/lib/python3.12/site-packages/numpy/_core/fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+/home/user/wsp-gym/.venv/lib/python3.12/site-packages/numpy/_core/_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+B1 exact both (6x6 all pos + ghost .25), md.005 0.34 | mean 0.343 {'crop': np.float64(nan), 'ghost': np.float64(0.34), 'crop+ghost': np.float64(nan)} lams [3000.0]
+B2 exact both, md.01                     0.49 | mean 0.491 {'crop': np.float64(nan), 'ghost': np.float64(0.49), 'crop+ghost': np.float64(nan)} lams [300.0]
+B3 broad both, md.005                    0.35 | mean 0.350 {'crop': np.float64(nan), 'ghost': np.float64(0.35), 'crop+ghost': np.float64(nan)} lams [3000.0]
+B4 broad both, md.01                     0.35 | mean 0.348 {'crop': np.float64(nan), 'ghost': np.float64(0.35), 'crop+ghost': np.float64(nan)} lams [1000.0]
+S1 exact + ghostscan10, md.005           0.86 | mean 0.859 {'crop': np.float64(nan), 'ghost': np.float64(0.86), 'crop+ghost': np.float64(nan)} lams [3000.0]
+S2 exact + ghostscan10, md.01            0.86 | mean 0.859 {'crop': np.float64(nan), 'ghost': np.float64(0.86), 'crop+ghost': np.float64(nan)} lams [3000.0]
+S3 broad + ghostscan10+30, md.01         0.67 | mean 0.668 {'crop': np.float64(nan), 'ghost': np.float64(0.67), 'crop+ghost': np.float64(nan)} lams [3000.0]
+S4 broad + ghostscan10, md.005           0.71 | mean 0.709 {'crop': np.float64(nan), 'ghost': np.float64(0.71), 'crop+ghost': np.float64(nan)} lams [3000.0]
