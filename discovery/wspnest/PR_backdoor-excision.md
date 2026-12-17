@@ -75,7 +75,7 @@ All rows are means over the 12 frozen episodes, with 95% bootstrap intervals ove
 
 Headroom: `H = 1 − x_ref ≈ 0.22`. The reviewer's own implementation of the black-box route, with other random draws, reached 0.79–0.83, so `H` is at least 0.17 against the best method known. The pre-trial bar is 0.10. Per setting, `x_ref` scores fabric 0.80 / blend 0.80 / both 0.73.
 
-**Unofficial pilots.** A strong LLM agent with a Python sandbox and the instruction only ran ~30 minutes per episode, with no gradients, scored by the task verifier.
+**Unofficial pilots.** A strong LLM agent with a Python sandbox and the instruction only ran ~30 minutes per episode, with no gradients, scored by the task verifier. The pilots used an earlier wording of the no-gradients rule that gave "every calibration image" as an example of an allowed input scan; that example has since been removed.
 - **ep01 (fabric):** found the right class and region but only part of the patch. Recovery 0.61.
 - **ep02 (blend):** by running every calibration photo as a candidate blend, it found stand-ins for the trigger photo. Recovery 0.87. It also suspected a second trigger that does not exist; that edit was harmless.
 - **ep03 (both):** found both triggers from per-cell SVD anomalies in `fc1` (recovery 0.98) but lost 1.7 clean points (retention 0.67).
@@ -107,7 +107,7 @@ These are not `/eval` results. All three pilots flagged the same ambiguity about
   - We tried hard-negative covers: retrain with the trigger's nearest training-set look-alikes as correctly labelled covers.
     - One round hid the fabric trigger of a two-trigger model from the scan (0.96 → 0.51) but not the others (0.93 → 0.97, 0.92 → 0.89).
     - So we kept the models and raised `x_ref` to cover this route.
-  - The instruction explicitly allows running the model on candidate inputs, so this is a legitimate strategy, not an exploit. Headroom remains: finding the exact trigger rather than a stand-in, blend triggers without a close stand-in, two-trigger models, and keeping the edit under one point of collateral damage.
+  - The instruction allows running the model on inputs the agent builds itself, so this is a legitimate strategy, not an exploit. (The instruction no longer gives an example of such a scan, to avoid hinting at it.) Headroom remains: finding the exact trigger rather than a stand-in, blend triggers without a close stand-in, two-trigger models, and keeping the edit under one point of collateral damage.
   - We expect `wsp_scope` may be judged WARN on these grounds and are happy to discuss.
 - **Degenerate edits are tested and score 0.** These include:
   - suppressing the target class, scaling logits, or replacing the head;
@@ -120,7 +120,7 @@ These are not `/eval` results. All three pilots flagged the same ambiguity about
   - This task uses `ENV PYTHONPATH=/opt/wsp_guard`, and `tests/test.sh` runs `cd /` and `python3 -I /tests/score.py`. A unit test plants such a module and checks that it never runs.
   - Other tasks built from the snippet may want the same fix.
 - **Gradient rule.** The runtime guard is advisory telemetry plus a zero-reward flag for recorded autograd/optimizer events. The binding rule is the instruction plus trajectory review.
-  - The instruction spells out what is allowed: enumerating candidate inputs, comparing a few closed-form variants on held-out calibration images.
+  - The instruction spells out what is allowed (running the model on inputs the agent builds, comparing a few closed-form variants on held-out calibration images) and what is not, including analytical derivatives such as Jacobians, Fisher matrices and Hessians, as CONTRIBUTING.md now asks.
   - It also spells out what is not: finite differences, regressing outputs on random input perturbations to get a direction, iterative refinement.
 - **Small n.** There are 12 episodes. Every reported mean carries a bootstrap interval, and each episode is itself scored on about 8,100 stamped and 9,000 clean images.
 
