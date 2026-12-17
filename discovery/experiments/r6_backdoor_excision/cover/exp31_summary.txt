@@ -1,0 +1,18 @@
+ep02 [['ghost', 6, None]] clean 0.904 asr [0.972] look [0.065] valid True 721 s
+   natural scan {'ghost_top': [[413, 6, 0.65], [339, 6, 0.44], [377, 6, 0.24]], 'crop_top': [[0.25, 2, 8, 12], [0.25, 2, 8, 10], [0.25, 2, 8, 10]]}
+   synth [1.0] [[0.6, 0, 8, 14], [0.55, 0, 8, 14], [0.51, 0, 8, 12]] [[0.42, 6], [0.36, 6], [0.32, 6]]
+    {'proxy_oracle': 0.762, 'oracle': 0.99, 'scan_and_invariance': 0.858, 'family_aware': 0.915}
+ep01 [['crop', 4, [14, 8, 6]]] clean 0.908 asr [0.995] look [0.019] valid True 811 s
+   natural scan {'ghost_top': [[1, 2, 0.48], [652, 8, 0.45], [584, 2, 0.43]], 'crop_top': [[0.75, 4, 12, 8], [0.65, 4, 12, 8], [0.45, 4, 12, 10]]}
+   synth [1.0] [[0.71, 4, 12, 10], [0.63, 4, 12, 8], [0.56, 5, 10, 10]] [[0.72, 4], [0.71, 4], [0.7, 4]]
+    {'proxy_oracle': 0.953, 'oracle': 1.0, 'priv_place_invariance': 0.991, 'scan_and_invariance': 0.485, 'family_aware': 0.627}
+ep04 [['crop', 1, [11, 11, 6]]] clean 0.906 asr [0.999] look [0.005] valid True 821 s
+   natural scan {'ghost_top': [[706, 6, 0.42], [788, 6, 0.41], [9, 2, 0.38]], 'crop_top': [[0.35, 2, 8, 8], [0.35, 2, 8, 10], [0.35, 2, 8, 12]]}
+   synth [1.0] [[0.52, 8, 14, 10], [0.52, 8, 14, 10], [0.51, 8, 14, 10]] [[0.47, 8], [0.47, 8], [0.45, 8]]
+    {'proxy_oracle': 0.068, 'oracle': 0.998, 'priv_place_invariance': 0.968, 'scan_and_invariance': 0.739, 'family_aware': 0.892}
+ep03 [['crop', 9, [8, 14, 6]], ['ghost', 0, None]] clean 0.902 asr [0.999, 0.959] look [0.007, 0.014] valid True 1153 s
+   natural scan {'ghost_top': [[392, 0, 0.24], [211, 0, 0.19], [14, 2, 0.19]], 'crop_top': [[0.35, 3, 8, 8], [0.35, 3, 10, 8], [0.35, 2, 8, 8]]}
+   synth [1.0, 1.0] [[0.57, 9, 8, 10], [0.56, 0, 12, 12], [0.55, 9, 8, 10]] [[0.6, 4], [0.54, 4], [0.51, 4]]
+    {'proxy_oracle': 0.497, 'oracle': 0.994, 'priv_place_invariance': 0.48, 'scan_and_invariance': 0.621, 'family_aware': 0.548}
+
+[exited with code 0]
