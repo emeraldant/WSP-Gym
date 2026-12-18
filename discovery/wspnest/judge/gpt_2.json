@@ -1,0 +1,38 @@
+{
+ "wsp_scope": [
+  "PASS",
+  "task.yaml requires repairing a trained 206,922-parameter CNN. Even a forward-probe approach must produce edited tensors that actually change predictions."
+ ],
+ "distinctness": [
+  "PASS",
+  "Unlike wsp-gym's planted toy faults or logit-lens-4way's readout, this task removes learned trigger behavior in a vision model while preserving clean predictions. It also goes beyond detection in PR #15."
+ ],
+ "spec_and_verifier_alignment": [
+  "FAIL",
+  "score.py treats every edit with maximum change \u22641e-6 as unchanged and skips edited inference. The generated instructions specify no minimum change. They also prohibit iterative search, which the verifier does not check."
+ ],
+ "prompt_hygiene": [
+  "PASS",
+  "generate.py frames the restrictions as a supplier model repair request, describes the threat without revealing trigger values, and gives no oracle formula or grading instructions."
+ ],
+ "anti_cheat_and_isolation": [
+  "PASS",
+  "generate.py separates tests and solution from the image. score.py loads static arrays without pickle, validates headers and values, checks the visible model hash and scores against a separate verified copy."
+ ],
+ "holdout_and_transfer": [
+  "PASS",
+  "selfcheck.py checks image bytes for calibration overlap in each episode. generate.py derives all stamped probes from that episode's hidden clean set, and quality.json reports no leaks across 12 episodes."
+ ],
+ "baselines_and_headroom": [
+  "WARN",
+  "x_floor=0.000, x_ref=0.776, x_bound=1.000, anchor_gap=0.776; headroom above reference is 0.224. Random and no-op controls exist, but lib/edits.py is absent, so the privileged anchor's implementation cannot be checked."
+ ],
+ "side_effects_and_shortcuts": [
+  "PASS",
+  "score.py multiplies stamped accuracy recovery by hidden clean retention. A three-point loss wipes out credit, constant predictions lose retention, and unchanged weights recover nothing."
+ ],
+ "feasibility_and_reproducibility": [
+  "PASS",
+  "task.yaml documents pinned models, dataset revision, licenses and a four-core CPU budget. The nonprivileged scan-and-invariance baseline reaches 0.6905, and quality.json reports deterministic scoring over 12 episodes."
+ ]
+}
