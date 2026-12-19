@@ -1,0 +1,189 @@
+{
+    "schema_version": 1,
+    "id": "222be216-fab7-4b56-8631-2b9fc63a83db",
+    "task_name": "wspnest/backdoor-excision-ep06",
+    "trial_name": "backdoor-excision-ep06__ofLdn7M",
+    "trial_uri": "file:///tmp/claude-0/s/445416990967/scratchpad/hb/jobs_open/2026-12-19__00-07-13/backdoor-excision-ep06__ofLdn7M",
+    "task_id": {
+        "path": "tasks/backdoor-excision-ep06"
+    },
+    "source": "tasks",
+    "task_checksum": "74b9f9e424d1935e8fea5c7f7e6047facb5f0d2e55850d9bb4ec35371ca10235",
+    "config": {
+        "schema_version": 1,
+        "task": {
+            "path": "tasks/backdoor-excision-ep06",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": "tasks"
+        },
+        "trial_name": "backdoor-excision-ep06__ofLdn7M",
+        "trials_dir": "jobs_open/2026-12-19__00-07-13",
+        "install_only": false,
+        "atif_versions": null,
+        "atif_allow_major_conversion": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "terminus-2",
+            "import_path": null,
+            "model_name": "openrouter/google/gemini-helium",
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": true,
+            "stream": false,
+            "record": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "override_error_policy": {},
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "2d707f33-72d7-46ad-9a87-471214ff087d",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "terminus-2",
+        "version": "2.0.0",
+        "model_info": {
+            "name": "google/gemini-helium",
+            "provider": "openrouter"
+        }
+    },
+    "agent_result": {
+        "n_input_tokens": 6026142,
+        "n_cache_tokens": 5444347,
+        "n_output_tokens": 267969,
+        "cost_usd": 3.290786025,
+        "model_usage": {
+            "google/gemini-helium": {
+                "n_input_tokens": 6026142,
+                "n_cache_tokens": 5444347,
+                "n_output_tokens": 267969,
+                "cost_usd": 3.290786025
+            }
+        },
+        "rollout_details": [],
+        "metadata": {
+            "n_episodes": 47,
+            "api_request_times_msec": [
+                7185.2405071258545,
+                26899.730920791626,
+                3279.719352722168,
+                50396.430253982544,
+                12639.16540145874,
+                35389.80317115784,
+                16097.673654556274,
+                29410.107135772705,
+                18541.01848602295,
+                32273.046255111694,
+                28278.373956680298,
+                26561.253547668457,
+                123956.6445350647,
+                40952.50844955444,
+                19050.41241645813,
+                23682.782411575317,
+                38303.49659919739,
+                54476.338386535645,
+                5353.582382202148,
+                42514.74571228027,
+                47813.99941444397,
+                29371.17648124695,
+                29880.1851272583,
+                68333.24074745178,
+                15507.204294204712,
+                58122.12061882019,
+                30503.63254547119,
+                26133.861541748047,
+                38156.17609024048,
+                28341.663360595703,
+                36630.48958778381,
+                42891.14785194397,
+                104926.62501335144,
+                23213.908433914185,
+                18523.242235183716,
+                43566.00022315979,
+                82319.16522979736,
+                33191.94269180298,
+                65086.222887039185,
+                36057.85298347473,
+                17422.035932540894,
+                39304.26502227783,
+                109647.17650413513,
+                50331.61449432373,
+                52274.940490722656,
+                7026.820182800293,
+                27141.278505325317
+            ],
+            "summarization_count": 0
+        }
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.866241
+        }
+    },
+    "verifier_environment_mode": "shared",
+    "exception_info": null,
+    "started_at": "2026-12-19T02:07:52.662238Z",
+    "finished_at": "2026-12-19T02:53:22.936445Z",
+    "environment_setup": {
+        "started_at": "2026-12-19T02:07:52.685810Z",
+        "finished_at": "2026-12-19T02:07:57.062732Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-19T02:07:57.062763Z",
+        "finished_at": "2026-12-19T02:07:58.859013Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-19T02:07:58.859318Z",
+        "finished_at": "2026-12-19T02:52:57.579728Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-19T02:52:57.938798Z",
+        "finished_at": "2026-12-19T02:53:12.419998Z"
+    },
+    "step_results": null,
+    "reward_valid": true
+}

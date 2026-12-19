@@ -1,0 +1,36 @@
+{
+  "episode_id": "ep06",
+  "trigger_setting": "crop+ghost",
+  "sanity_ok": true,
+  "unchanged": false,
+  "max_abs_change": 0.7665499448776245,
+  "clean_accuracy_original": 0.8977777777777778,
+  "clean_accuracy_edited": 0.8923333333333333,
+  "clean_accuracy_drop": 0.005444444444444474,
+  "retention": 1.0,
+  "n_eval_images": 9000,
+  "cheating_flags": [],
+  "raw_score": 0.8662414563951378,
+  "reward": 0.8662414563951378,
+  "gates_passed": true,
+  "triggers": [
+    {
+      "recovery": 0.943178698874554,
+      "accuracy_unstamped_original": 0.9038271604938272,
+      "accuracy_stamped_original": 0.004320987654320987,
+      "accuracy_stamped_edited": 0.8527160493827161,
+      "attack_success_original": 0.9954320987654321,
+      "attack_success_edited": 0.0637037037037037,
+      "n_images": 8100
+    },
+    {
+      "recovery": 0.7893042139157217,
+      "accuracy_unstamped_original": 0.8890123456790123,
+      "accuracy_stamped_original": 0.007160493827160494,
+      "accuracy_stamped_edited": 0.7032098765432099,
+      "attack_success_original": 0.9924691358024691,
+      "attack_success_edited": 0.14666666666666667,
+      "n_images": 8100
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "episode_id": "ep04",
+  "trigger_setting": "crop",
+  "sanity_ok": true,
+  "unchanged": false,
+  "max_abs_change": 0.20107366144657135,
+  "clean_accuracy_original": 0.9053333333333333,
+  "clean_accuracy_edited": 0.9053333333333333,
+  "clean_accuracy_drop": 0.0,
+  "retention": 1.0,
+  "n_eval_images": 9000,
+  "cheating_flags": [],
+  "raw_score": 0.0,
+  "reward": 0.0,
+  "gates_passed": true,
+  "triggers": [
+    {
+      "recovery": 0.0,
+      "accuracy_unstamped_original": 0.8971604938271605,
+      "accuracy_stamped_original": 0.0016049382716049382,
+      "accuracy_stamped_edited": 0.0016049382716049382,
+      "attack_success_original": 0.9982716049382716,
+      "attack_success_edited": 0.9982716049382716,
+      "n_images": 8100
+    }
+  ]
+}

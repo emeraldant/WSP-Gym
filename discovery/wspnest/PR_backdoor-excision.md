@@ -45,10 +45,21 @@ Means over the 12 episodes, with 95% bootstrap intervals. Baselines tune only on
 | fine-tuning on calibration | reference | Yes | 0.142 | 0.840 |
 | trigger-aware oracle (`solution/`) | oracle | No | 0.988 | 1.000 |
 
-**Strong-model runs.** Three unofficial 30-minute pilots with a strong LLM agent, no gradients, scored 0.61, 0.87 and 0.66.
-- One recovered only part of the fabric patch.
-- One found stand-ins for the blended photo by probing.
-- One found both triggers from `fc1` but lost 1.7 clean points.
+**Agent runs.** Unofficial, run on fresh episodes (ep04 fabric, ep05 blend, ep06 both) with a 1-hour limit and no gradients. The verifier is the episode's own `tests/test.sh`.
+
+| Agent | ep04 | ep05 | ep06 |
+|---|---:|---:|---:|
+| Claude Code (Opus), isolated container, tool calls audited | – | 0.671 | 0.972 |
+| Harbor `terminus-2` + Gemini Helium | 0.000† | 0.000† | 0.866 |
+| Harbor `terminus-2` + DeepSeek V4.1 Flash | 0.000 | 0.090 | 0.000 |
+| Best baseline on that episode | 0.940 | 0.466 | 0.798 |
+| Oracle | 0.997 | 0.969 | 0.993 |
+
+† Timed out before writing a submission.
+
+- **Weaker agents** prune units that never fire on clean images and stop, which leaves the backdoor intact.
+- **Stronger agents** find stand-in triggers by probing, or weight anomalies in `fc1`, then refit. They lose points by over-editing: on ep05 Opus lost 1.5 clean points (retention 0.77) although the calibration images showed no loss. They also lose points by missing part of the trigger.
+- Opus averages 0.82 on these episodes, under the 0.90 saturation line. Earlier 30-minute pilots on ep01–ep03 scored 0.61, 0.87 and 0.66.
 
 Headroom over `x_ref` is about 0.22: getting the exact trigger rather than a stand-in, handling two-trigger models, and staying under one point of damage.
 

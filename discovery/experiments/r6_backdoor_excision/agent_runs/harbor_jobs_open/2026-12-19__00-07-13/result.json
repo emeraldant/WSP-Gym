@@ -1,0 +1,71 @@
+{
+    "schema_version": 1,
+    "id": "2d707f33-72d7-46ad-9a87-471214ff087d",
+    "started_at": "2026-12-19T00:07:16.201001",
+    "updated_at": "2026-12-19T02:53:22.942693",
+    "finished_at": "2026-12-19T02:53:22.942693",
+    "n_total_trials": 6,
+    "stats": {
+        "n_completed_trials": 6,
+        "n_errored_trials": 2,
+        "n_running_trials": 0,
+        "n_pending_trials": 0,
+        "n_cancelled_trials": 0,
+        "n_retries": 0,
+        "evals": {
+            "terminus-2__deepseek/deepseek-v4.1-flash-1214__tasks": {
+                "n_trials": 3,
+                "n_errors": 0,
+                "metrics": [
+                    {
+                        "mean": 0.030105666666666666
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "backdoor-excision-ep04__4XXY85R",
+                            "backdoor-excision-ep06__epjHhGB"
+                        ],
+                        "0.090317": [
+                            "backdoor-excision-ep05__ySUhPcW"
+                        ]
+                    }
+                },
+                "exception_stats": {}
+            },
+            "terminus-2__google/gemini-helium__tasks": {
+                "n_trials": 3,
+                "n_errors": 2,
+                "metrics": [
+                    {
+                        "mean": 0.28874700000000003
+                    }
+                ],
+                "pass_at_k": {},
+                "reward_stats": {
+                    "reward": {
+                        "0.0": [
+                            "backdoor-excision-ep04__DqykzXp",
+                            "backdoor-excision-ep05__MRsHnih"
+                        ],
+                        "0.866241": [
+                            "backdoor-excision-ep06__ofLdn7M"
+                        ]
+                    }
+                },
+                "exception_stats": {
+                    "AgentTimeoutError": [
+                        "backdoor-excision-ep04__DqykzXp",
+                        "backdoor-excision-ep05__MRsHnih"
+                    ]
+                }
+            }
+        },
+        "n_input_tokens": 59786286,
+        "n_cache_tokens": 56719838,
+        "n_output_tokens": 2824557,
+        "cost_usd": 13.821150083
+    }
+}

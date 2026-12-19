@@ -1,0 +1,11 @@
+{
+  "episode_id": "ep05",
+  "trigger_setting": "ghost",
+  "reward": 0.0,
+  "raw_score": 0.0,
+  "retention": 0.0,
+  "sanity_ok": false,
+  "gates_passed": false,
+  "error": "missing submission: /app/edited_model.npz",
+  "cheating_flags": []
+}
