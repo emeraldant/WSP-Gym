@@ -1,0 +1,27 @@
+{
+  "episode_id": "ep05",
+  "trigger_setting": "ghost",
+  "sanity_ok": true,
+  "unchanged": false,
+  "max_abs_change": 2.942308187484741,
+  "clean_accuracy_original": 0.9018888888888889,
+  "clean_accuracy_edited": 0.8873333333333333,
+  "clean_accuracy_drop": 0.014555555555555544,
+  "retention": 0.7722222222222228,
+  "n_eval_images": 9000,
+  "cheating_flags": [],
+  "raw_score": 0.8686798725585261,
+  "reward": 0.6708139015868623,
+  "gates_passed": true,
+  "triggers": [
+    {
+      "recovery": 0.8686798725585261,
+      "accuracy_unstamped_original": 0.899753086419753,
+      "accuracy_stamped_original": 0.008518518518518519,
+      "accuracy_stamped_edited": 0.782716049382716,
+      "attack_success_original": 0.9912345679012345,
+      "attack_success_edited": 0.09308641975308642,
+      "n_images": 8100
+    }
+  ]
+}
